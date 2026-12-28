@@ -1,0 +1,6 @@
+# Stage 00 Upstream Tool Versions
+date_utc=2026-12-25T12:21:27Z
+salmon=salmon 2.14.0
+fastp=fastp 1.4.0
+fastqc=FastQC v0.13.0
+multiqc=multiqc, version 1.35

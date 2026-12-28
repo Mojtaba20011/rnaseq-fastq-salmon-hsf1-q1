@@ -1,0 +1,651 @@
+{
+  "schema_version": "3.0",
+  "stage": "03_reviewer2_critic",
+  "project_dir": "C:\\Users\\xerkx\\OneDrive\\Desktop\\bioinformatic\\github_portfolio\\rnaseq-fastq-salmon-hsf1-q1",
+  "severity_counts": {
+    "BLOCKER": 0,
+    "MAJOR": 0,
+    "MINOR": 6
+  },
+  "blockers": [],
+  "handoff_items": {
+    "tracked_file_sha256": {
+      "docs/PIPELINE_SPEC.md": "00f63e08e8e2c10f50592598e5e77e7ce959d2f491a353e48a52a517c4989a0a",
+      "docs/STUDY_DESIGN.md": "7d68bc4ab34e854555dd6de24810bd251ee636edcc4ae8ba9ee16169fdd5fb2b",
+      "README.md": "b52aba225f13f9dee05ae51a57cd188348da015e7bd7c0232bd7462ec4b6b54b",
+      "results/figures/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results/figures/fig1_fastq_qc_pca_and_length_bias.png": "403cade4d06b6e5d3c5eca6fc3a34b62191eefacc2afdbe1e02a3faeb176c7b8",
+      "results/figures/fig1_fastq_qc_pca_and_length_bias.svg": "3eabc3ccde1d149e594ce9864072f6eb8a50e84968cdb995faffe6705f4823fe",
+      "results/figures/fig2_naive_vs_qc_volcano.png": "1852d16ff3216526e194b508e693967e6a94487057924f840cf3bebcd8f233a2",
+      "results/figures/fig2_naive_vs_qc_volcano.svg": "19f017377e200107e6745bed12c35f69af0a786e81fa95f4702538c952c57483",
+      "results/figures/fig3_top_hsf1_degs_heatmap.png": "0172e0572be3b6b85ddf7222d6f38a70780a45b04c75ccf66d6d24f9994912c2",
+      "results/figures/fig3_top_hsf1_degs_heatmap.svg": "b5a55a916d3ab3461652c001362979c1f75965dd9b2c764af2941c3ec38dd2e2",
+      "results/figures/fig4_pathway_enrichment_dotplot.png": "8ae87dc05294e8dc35d8b75d981c64c1670f7c69970e75bff57c717dfda241c7",
+      "results/figures/fig4_pathway_enrichment_dotplot.svg": "c723e1497528cc457ecda2c69120278362df590d905ce408df83718258e0df25",
+      "results/figures/fig5_proteostasis_audit_and_robustness.png": "30975643dc9ae79bc203f292095a254acd00514d13c3d264a556492d05a7583c",
+      "results/figures/fig5_proteostasis_audit_and_robustness.svg": "6d230faa7d1dd32206bacf73221153a9a22ab8b88395f74740e423abf7e10793",
+      "results/report.html": "d983abb797d8361a26af77f8a3b55e9de87bfa3236e7e98b3b97020c6911af11",
+      "results/tables/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results/tables/audit_summary.json": "00b423e870635384e7ed81d934549407a5eccda6cff18d2e88cfb00ce4b1f0ea",
+      "results/tables/deseq2_comparison_summary.json": "aa40b7c92b2ac806f285bd60ac9aac9e1afca5a88c094c6ad5b9f37b0fbd8588",
+      "results/tables/deseq2_default_lencorr_n11_results.csv": "317faba5d59bf3295cc2523c84ac64cb45d61e7c9f90669d033643b3d553fe1d",
+      "results/tables/deseq2_naive_n12_results.csv": "a8ddc89481255cd4fbe1e1668896cc00a015451ee58637af2f7c0cc1d0bca268",
+      "results/tables/deseq2_qc_n11_results.csv": "f859f54bda2dfaf118a5e2cd0aeacfc3e10eed46575cfc42dac23f38e13daade",
+      "results/tables/fastq_checksum_ledger.csv": "e2d91db7a403e22d6cbf2350ecfaede7ef5ed134cb44427ca8770c108d29c2d9",
+      "results/tables/geo_benchmark_metrics.csv": "707a7925f8da93dc83f04d8d8a2e9aaff1e33bac88c53d2ea20c454c7e8fb3f4",
+      "results/tables/gsea_gobp_results.csv": "edd763912d69f35ef4387543a7250ef304e58930bde5f62a8247784156a9fdf0",
+      "results/tables/gsea_hallmark_results.csv": "4e85ab35770e125968d10aeb639c8ca2530f60808a5d11b21d594558f53db834",
+      "results/tables/length_bias_deciles.csv": "982f844662c360ac124158644a89ea214335c0b4ca584135877eb53f77910a49",
+      "results/tables/model_comparison_summary.csv": "919902914059bae46c34d94ee5aff6871a974f57c243e1c5048e3af7901d9acb",
+      "results/tables/ora_qc_n11_results.csv": "65c04dfcde13304771c21346610f2d0dcd9a5522ddfb01f1d1113a75e4f5ce75",
+      "results/tables/proteostasis_audit_summary.json": "ddb031f7453caed3aa63b2ae07f96c065e0f828e51b6c063821b62bfc5fc261d",
+      "results/tables/qc_metrics.csv": "f8d957b0ad48fb10a185cba28c0d934aa80536541566ba913269d41f5d73166d",
+      "results/tables/qc_pca_benchmark_summary.json": "96d63bd874d1cd55ab28ee2042d534d126f35470a29aa503c1b52a0a175d2f02",
+      "results/tables/top35_perturbation_robustness.csv": "7bc5c40a4f5738245d7eeea2b89fa5e3efe90b88e42ed95afdfda376cbb544f6",
+      "src/01_verify_fastq_and_metadata.py": "e893ef2de69617412603596f69c26504ffdfb6092cdc2eb9ed839887f757537d",
+      "src/02_salmon_qc_and_benchmark.py": "75e5b100967c3b055120d7cbc18373c3f94b28531e0e3c3d639a623be6c58b17",
+      "src/03_deseq2_and_outlier_rescue.py": "3735bfb12ba2bc3942080e701cc51f14c4eac90cc8399033a5b190e371f66600",
+      "src/04_pathway_and_proteostasis_audit.py": "17caee3ab3595b6097a27ee61fd614466dbef53d49ea345d2fdb24453df52303",
+      "src/05_build_report.py": "b298c2d73e36471382af8c288eb1ebab49540fe5ca1100b63e92e1bfb50d4987"
+    },
+    "unresolved_blockers": 0
+  },
+  "discovered_audit_ledgers": {
+    "stage1_forensics": [
+      "results/audits/01_metadata_forensics/metadata_forensics_report.json"
+    ],
+    "stage2_hypothesis": [
+      "results/audits/02_hypothesis_audit/hypothesis_audit_report.json"
+    ],
+    "critic_reports": [
+      "results/audits/03_reviewer2_critic/reviewer2_critic_report.md"
+    ]
+  },
+  "issues": [
+    {
+      "severity": "MINOR",
+      "category": "RAW_TABLE_ZERO_PERM_PVAL",
+      "file": "results/tables/gsea_gobp_results.csv",
+      "issue": "Column `NOM p-val` has 70 exact-zero permutation values (format as `< 1/n_perm` in publication tables)."
+    },
+    {
+      "severity": "MINOR",
+      "category": "RAW_TABLE_ZERO_PERM_PVAL",
+      "file": "results/tables/gsea_gobp_results.csv",
+      "issue": "Column `FDR q-val` has 6 exact-zero permutation values (format as `< 1/n_perm` in publication tables)."
+    },
+    {
+      "severity": "MINOR",
+      "category": "RAW_TABLE_ZERO_PERM_PVAL",
+      "file": "results/tables/gsea_gobp_results.csv",
+      "issue": "Column `FWER p-val` has 6 exact-zero permutation values (format as `< 1/n_perm` in publication tables)."
+    },
+    {
+      "severity": "MINOR",
+      "category": "RAW_TABLE_ZERO_PERM_PVAL",
+      "file": "results/tables/gsea_hallmark_results.csv",
+      "issue": "Column `NOM p-val` has 7 exact-zero permutation values (format as `< 1/n_perm` in publication tables)."
+    },
+    {
+      "severity": "MINOR",
+      "category": "RAW_TABLE_ZERO_PERM_PVAL",
+      "file": "results/tables/gsea_hallmark_results.csv",
+      "issue": "Column `FDR q-val` has 1 exact-zero permutation values (format as `< 1/n_perm` in publication tables)."
+    },
+    {
+      "severity": "MINOR",
+      "category": "RAW_TABLE_ZERO_PERM_PVAL",
+      "file": "results/tables/gsea_hallmark_results.csv",
+      "issue": "Column `FWER p-val` has 1 exact-zero permutation values (format as `< 1/n_perm` in publication tables)."
+    }
+  ],
+  "figure_format_audit": {
+    "fig1_fastq_qc_pca_and_length_bias": {
+      "png_kb": 910.0,
+      "has_svg": true,
+      "has_pdf": false
+    },
+    "fig2_naive_vs_qc_volcano": {
+      "png_kb": 585.4,
+      "has_svg": true,
+      "has_pdf": false
+    },
+    "fig3_top_hsf1_degs_heatmap": {
+      "png_kb": 255.6,
+      "has_svg": true,
+      "has_pdf": false
+    },
+    "fig4_pathway_enrichment_dotplot": {
+      "png_kb": 484.7,
+      "has_svg": true,
+      "has_pdf": false
+    },
+    "fig5_proteostasis_audit_and_robustness": {
+      "png_kb": 672.8,
+      "has_svg": true,
+      "has_pdf": false
+    }
+  },
+  "table_sha256_prefix16": {
+    "audit_summary.json": "00b423e870635384",
+    "deseq2_comparison_summary.json": "aa40b7c92b2ac806",
+    "deseq2_default_lencorr_n11_results.csv": "317faba5d59bf329",
+    "deseq2_naive_n12_results.csv": "a8ddc89481255cd4",
+    "deseq2_qc_n11_results.csv": "f859f54bda2dfaf1",
+    "fastq_checksum_ledger.csv": "e2d91db7a403e22d",
+    "geo_benchmark_metrics.csv": "707a7925f8da93dc",
+    "gsea_gobp_results.csv": "edd763912d69f35e",
+    "gsea_hallmark_results.csv": "4e85ab35770e1259",
+    "length_bias_deciles.csv": "982f844662c360ac",
+    "model_comparison_summary.csv": "919902914059bae4",
+    "ora_qc_n11_results.csv": "65c04dfcde133047",
+    "proteostasis_audit_summary.json": "ddb031f7453caed3",
+    "qc_metrics.csv": "f8d957b0ad48fb10",
+    "qc_pca_benchmark_summary.json": "96d63bd874d1cd55",
+    "top35_perturbation_robustness.csv": "7bc5c40a4f573824"
+  },
+  "tracked_file_sha256": {
+    "docs/PIPELINE_SPEC.md": "00f63e08e8e2c10f50592598e5e77e7ce959d2f491a353e48a52a517c4989a0a",
+    "docs/STUDY_DESIGN.md": "7d68bc4ab34e854555dd6de24810bd251ee636edcc4ae8ba9ee16169fdd5fb2b",
+    "README.md": "b52aba225f13f9dee05ae51a57cd188348da015e7bd7c0232bd7462ec4b6b54b",
+    "results/figures/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/figures/fig1_fastq_qc_pca_and_length_bias.png": "403cade4d06b6e5d3c5eca6fc3a34b62191eefacc2afdbe1e02a3faeb176c7b8",
+    "results/figures/fig1_fastq_qc_pca_and_length_bias.svg": "3eabc3ccde1d149e594ce9864072f6eb8a50e84968cdb995faffe6705f4823fe",
+    "results/figures/fig2_naive_vs_qc_volcano.png": "1852d16ff3216526e194b508e693967e6a94487057924f840cf3bebcd8f233a2",
+    "results/figures/fig2_naive_vs_qc_volcano.svg": "19f017377e200107e6745bed12c35f69af0a786e81fa95f4702538c952c57483",
+    "results/figures/fig3_top_hsf1_degs_heatmap.png": "0172e0572be3b6b85ddf7222d6f38a70780a45b04c75ccf66d6d24f9994912c2",
+    "results/figures/fig3_top_hsf1_degs_heatmap.svg": "b5a55a916d3ab3461652c001362979c1f75965dd9b2c764af2941c3ec38dd2e2",
+    "results/figures/fig4_pathway_enrichment_dotplot.png": "8ae87dc05294e8dc35d8b75d981c64c1670f7c69970e75bff57c717dfda241c7",
+    "results/figures/fig4_pathway_enrichment_dotplot.svg": "c723e1497528cc457ecda2c69120278362df590d905ce408df83718258e0df25",
+    "results/figures/fig5_proteostasis_audit_and_robustness.png": "30975643dc9ae79bc203f292095a254acd00514d13c3d264a556492d05a7583c",
+    "results/figures/fig5_proteostasis_audit_and_robustness.svg": "6d230faa7d1dd32206bacf73221153a9a22ab8b88395f74740e423abf7e10793",
+    "results/report.html": "d983abb797d8361a26af77f8a3b55e9de87bfa3236e7e98b3b97020c6911af11",
+    "results/tables/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/tables/audit_summary.json": "00b423e870635384e7ed81d934549407a5eccda6cff18d2e88cfb00ce4b1f0ea",
+    "results/tables/deseq2_comparison_summary.json": "aa40b7c92b2ac806f285bd60ac9aac9e1afca5a88c094c6ad5b9f37b0fbd8588",
+    "results/tables/deseq2_default_lencorr_n11_results.csv": "317faba5d59bf3295cc2523c84ac64cb45d61e7c9f90669d033643b3d553fe1d",
+    "results/tables/deseq2_naive_n12_results.csv": "a8ddc89481255cd4fbe1e1668896cc00a015451ee58637af2f7c0cc1d0bca268",
+    "results/tables/deseq2_qc_n11_results.csv": "f859f54bda2dfaf118a5e2cd0aeacfc3e10eed46575cfc42dac23f38e13daade",
+    "results/tables/fastq_checksum_ledger.csv": "e2d91db7a403e22d6cbf2350ecfaede7ef5ed134cb44427ca8770c108d29c2d9",
+    "results/tables/geo_benchmark_metrics.csv": "707a7925f8da93dc83f04d8d8a2e9aaff1e33bac88c53d2ea20c454c7e8fb3f4",
+    "results/tables/gsea_gobp_results.csv": "edd763912d69f35ef4387543a7250ef304e58930bde5f62a8247784156a9fdf0",
+    "results/tables/gsea_hallmark_results.csv": "4e85ab35770e125968d10aeb639c8ca2530f60808a5d11b21d594558f53db834",
+    "results/tables/length_bias_deciles.csv": "982f844662c360ac124158644a89ea214335c0b4ca584135877eb53f77910a49",
+    "results/tables/model_comparison_summary.csv": "919902914059bae46c34d94ee5aff6871a974f57c243e1c5048e3af7901d9acb",
+    "results/tables/ora_qc_n11_results.csv": "65c04dfcde13304771c21346610f2d0dcd9a5522ddfb01f1d1113a75e4f5ce75",
+    "results/tables/proteostasis_audit_summary.json": "ddb031f7453caed3aa63b2ae07f96c065e0f828e51b6c063821b62bfc5fc261d",
+    "results/tables/qc_metrics.csv": "f8d957b0ad48fb10a185cba28c0d934aa80536541566ba913269d41f5d73166d",
+    "results/tables/qc_pca_benchmark_summary.json": "96d63bd874d1cd55ab28ee2042d534d126f35470a29aa503c1b52a0a175d2f02",
+    "results/tables/top35_perturbation_robustness.csv": "7bc5c40a4f5738245d7eeea2b89fa5e3efe90b88e42ed95afdfda376cbb544f6",
+    "src/01_verify_fastq_and_metadata.py": "e893ef2de69617412603596f69c26504ffdfb6092cdc2eb9ed839887f757537d",
+    "src/02_salmon_qc_and_benchmark.py": "75e5b100967c3b055120d7cbc18373c3f94b28531e0e3c3d639a623be6c58b17",
+    "src/03_deseq2_and_outlier_rescue.py": "3735bfb12ba2bc3942080e701cc51f14c4eac90cc8399033a5b190e371f66600",
+    "src/04_pathway_and_proteostasis_audit.py": "17caee3ab3595b6097a27ee61fd614466dbef53d49ea345d2fdb24453df52303",
+    "src/05_build_report.py": "b298c2d73e36471382af8c288eb1ebab49540fe5ca1100b63e92e1bfb50d4987"
+  },
+  "ground_truth_snapshots": {
+    "audit_summary.json": {
+      "geo_series": "GSE280707",
+      "bioproject": "PRJNA1180069",
+      "n_fastq_verified": 12,
+      "total_fastq_bytes": 2376949765,
+      "total_fastq_gb": 2.377,
+      "all_md5_passed": true,
+      "all_bytes_passed": true,
+      "unique_flowcells": [
+        "NB501288:872:H57MLBGXJ"
+      ],
+      "gencode_fasta": {
+        "filename": "gencode.v50.transcripts.fa.gz",
+        "bytes": 183554921,
+        "md5": "4d5bd41b247480e12c0b370490f52ddd",
+        "sha256": "5a320f524d73b5793518eb19b118829033713443d0f42af20a67bb31cc06cf56",
+        "n_transcripts": 670670,
+        "n_genes": 86411
+      },
+      "geo_supplementary": {
+        "GSE280707_Gene_expression_counts.csv.gz": {
+          "bytes": 708067,
+          "md5": "8dc0bcbfa26ac7d5ea3f6a4a3679384f",
+          "sha256": "0c60679270bf1e392891d28c3a52d68473e2a230b7a500799332c6294d9b0919"
+        },
+        "GSE280707_Gene_expression_log2TPM.csv.gz": {
+          "bytes": 1711354,
+          "md5": "d728810abf159627aae88a99a2024c67",
+          "sha256": "cb96e70f24b3def0081ecfc04ef740a67ab7b910c30f999ae17c67295e0fc573"
+        },
+        "delimiter_detected": "TAB",
+        "author_counts_shape": [
+          60279,
+          15
+        ]
+      },
+      "cohort_counts": {
+        "all12_total": 12,
+        "all12_dmso": 6,
+        "all12_dox": 6,
+        "qc11_total": 11,
+        "qc11_dmso": 5,
+        "qc11_dox": 6,
+        "author_excluded_samples": [
+          "par-cHSF1_37_DMSO_1"
+        ]
+      },
+      "gene_matrix_shapes": {
+        "raw_all12": [
+          82323,
+          12
+        ],
+        "filtered_no_len_corr_all12": [
+          10883,
+          12
+        ],
+        "filtered_no_len_corr_qc11": [
+          10622,
+          11
+        ],
+        "filtered_default_len_corr_qc11": [
+          10851,
+          11
+        ]
+      },
+      "filter_rule": "count >= 10 in >= 3 samples"
+    },
+    "deseq2_comparison_summary.json": {
+      "thresholds": {
+        "padj": 0.05,
+        "abs_log2fc": 1.0
+      },
+      "model_a_naive_n12": {
+        "genes_tested": 10883,
+        "degs": 91,
+        "up": 85,
+        "down": 6
+      },
+      "model_b_qc_n11": {
+        "genes_tested": 10622,
+        "degs": 90,
+        "up": 83,
+        "down": 7,
+        "shrunk_degs": 82
+      },
+      "model_b_default_lencorr_n11": {
+        "genes_tested": 10851,
+        "degs": 101,
+        "up": 96,
+        "down": 5
+      },
+      "a_vs_b": {
+        "shared_degs": 74,
+        "rescued_in_b": 16,
+        "rescued_padj_crossing": 13,
+        "rescued_lfc_boundary": 3,
+        "pruned_from_a": 17,
+        "pruned_padj_lost": 4,
+        "pruned_lfc_boundary": 13,
+        "jaccard": 0.6916,
+        "net_deg_change_pct": -1.1,
+        "lfc_pearson_r": 0.9214,
+        "lfc_spearman_rho": 0.8329,
+        "top_rescued_genes": [
+          "FKBP4",
+          "PLOD1",
+          "TNFRSF10D",
+          "BTBD6",
+          "CABLES1",
+          "ENSG00000289562",
+          "PRORP",
+          "MAGIX"
+        ],
+        "top_pruned_genes": [
+          "HSPD1",
+          "SELENOW",
+          "DNAJB6",
+          "STIP1",
+          "PPID",
+          "HIBCH",
+          "SNAP23",
+          "GAL3ST1"
+        ]
+      },
+      "b_vs_default_lencorr": {
+        "shared_degs": 83,
+        "only_no_len_corr": 7,
+        "only_default_len_corr": 18,
+        "jaccard": 0.7685
+      },
+      "canonical_hsf1_panel": [
+        {
+          "gene_symbol": "HSPA1A",
+          "lfc_n12": 3.274,
+          "padj_n12": 2.316272763972707e-171,
+          "lfc_n11": 3.338,
+          "lfc_n11_shrunk": 3.331,
+          "padj_n11": 7.138092152442036e-193
+        },
+        {
+          "gene_symbol": "HSPA1B",
+          "lfc_n12": 2.879,
+          "padj_n12": 0.000410413795992752,
+          "lfc_n11": 3.078,
+          "lfc_n11_shrunk": 2.728,
+          "padj_n11": 0.00048261668901377133
+        },
+        {
+          "gene_symbol": "HSPH1",
+          "lfc_n12": 2.07,
+          "padj_n12": 5.554898077510609e-148,
+          "lfc_n11": 2.071,
+          "lfc_n11_shrunk": 2.066,
+          "padj_n11": 1.1079571953944871e-177
+        },
+        {
+          "gene_symbol": "HSP90AA1",
+          "lfc_n12": 1.826,
+          "padj_n12": 9.045725548622016e-191,
+          "lfc_n11": 1.845,
+          "lfc_n11_shrunk": 1.843,
+          "padj_n11": 6.347571839657785e-295
+        },
+        {
+          "gene_symbol": "DNAJB1",
+          "lfc_n12": 1.525,
+          "padj_n12": 2.805520298644959e-40,
+          "lfc_n11": 1.628,
+          "lfc_n11_shrunk": 1.619,
+          "padj_n11": 6.6070198021093914e-74
+        },
+        {
+          "gene_symbol": "BAG3",
+          "lfc_n12": 1.609,
+          "padj_n12": 2.7029512165266175e-15,
+          "lfc_n11": 1.891,
+          "lfc_n11_shrunk": 1.877,
+          "padj_n11": 7.503534367459437e-40
+        },
+        {
+          "gene_symbol": "SERPINH1",
+          "lfc_n12": 2.0,
+          "padj_n12": 4.988594075950353e-13,
+          "lfc_n11": 2.421,
+          "lfc_n11_shrunk": 2.388,
+          "padj_n11": 7.2860915879572555e-31
+        },
+        {
+          "gene_symbol": "HSPD1",
+          "lfc_n12": 1.054,
+          "padj_n12": 2.8074397493315697e-36,
+          "lfc_n11": 0.984,
+          "lfc_n11_shrunk": 0.982,
+          "padj_n11": 9.78720692088568e-190
+        },
+        {
+          "gene_symbol": "HSPE1",
+          "lfc_n12": 1.284,
+          "padj_n12": 2.330623180905042e-56,
+          "lfc_n11": 1.221,
+          "lfc_n11_shrunk": 1.218,
+          "padj_n11": 5.418519240185906e-184
+        },
+        {
+          "gene_symbol": "DEDD2",
+          "lfc_n12": 1.07,
+          "padj_n12": 3.750481410403886e-06,
+          "lfc_n11": 1.124,
+          "lfc_n11_shrunk": 1.053,
+          "padj_n11": 1.1919356320643542e-06
+        },
+        {
+          "gene_symbol": "HSPB1",
+          "lfc_n12": 1.939,
+          "padj_n12": 5.449328660824189e-177,
+          "lfc_n11": 1.927,
+          "lfc_n11_shrunk": 1.924,
+          "padj_n11": 7.446718926503648e-236
+        }
+      ]
+    },
+    "proteostasis_audit_summary.json": {
+      "gsea": {
+        "n_permutations": 1000,
+        "seed": 42,
+        "ranked_genes": 10512,
+        "hallmark_sig_fdr005": 10,
+        "top_hallmark_up": [
+          {
+            "Term": "UV Response Up",
+            "NES": 2.240766070855644,
+            "FDR q-val": 0.0
+          },
+          {
+            "Term": "Apical Surface",
+            "NES": 2.0275223709561154,
+            "FDR q-val": 0.007156244675413189
+          },
+          {
+            "Term": "mTORC1 Signaling",
+            "NES": 2.0272699156064338,
+            "FDR q-val": 0.004770829783608792
+          },
+          {
+            "Term": "Apoptosis",
+            "NES": 1.9119782886914258,
+            "FDR q-val": 0.013545748849889249
+          },
+          {
+            "Term": "Fatty Acid Metabolism",
+            "NES": 1.8965058710428462,
+            "FDR q-val": 0.012676776282160504
+          }
+        ],
+        "top_hallmark_down": [
+          {
+            "Term": "E2F Targets",
+            "NES": -1.8806865450342347,
+            "FDR q-val": 0.009429856376033658
+          },
+          {
+            "Term": "Estrogen Response Late",
+            "NES": 1.6733526661378082,
+            "FDR q-val": 0.049184983245300164
+          },
+          {
+            "Term": "Epithelial Mesenchymal Transition",
+            "NES": 1.7498429478610962,
+            "FDR q-val": 0.030030669620037486
+          },
+          {
+            "Term": "Myogenesis",
+            "NES": 1.8106291729269113,
+            "FDR q-val": 0.018839909451597983
+          },
+          {
+            "Term": "Myc Targets V2",
+            "NES": 1.8160977462988335,
+            "FDR q-val": 0.02078718691429545
+          }
+        ],
+        "gobp_sig_fdr005": 60,
+        "top_gobp_up": [
+          {
+            "Term": "Response To Unfolded Protein (GO:0006986)",
+            "NES": 2.773700781461463,
+            "FDR q-val": 0.0
+          },
+          {
+            "Term": "Cellular Response To Heat (GO:0034605)",
+            "NES": 2.5598519218595586,
+            "FDR q-val": 0.0
+          },
+          {
+            "Term": "Chaperone-Mediated Protein Complex Assembly (GO:0051131)",
+            "NES": 2.4925052256963895,
+            "FDR q-val": 0.0
+          },
+          {
+            "Term": "'De Novo' Post-Translational Protein Folding (GO:0051084)",
+            "NES": 2.4508520343393143,
+            "FDR q-val": 0.0
+          },
+          {
+            "Term": "Protein Stabilization (GO:0050821)",
+            "NES": 2.4337107166007823,
+            "FDR q-val": 0.0
+          }
+        ]
+      },
+      "ora": {
+        "gene_sets": [
+          "MSigDB_Hallmark_2020",
+          "GO_Biological_Process_2023"
+        ],
+        "n_query_degs": 90,
+        "n_background_genes": 10512,
+        "n_sig_fdr005": 57
+      },
+      "mito_vs_hsf1_scores": {
+        "n_mito_genes": 93,
+        "n_hsf1_core_genes": 9,
+        "hsf1_score_mwu_p": 0.004329004329004329,
+        "mito_score_mwu_p": 0.004329004329004329,
+        "hsf1_dmso1_z": -0.403,
+        "hsf1_dmso2_6_mean_z": -1.005,
+        "hsf1_dox_mean_z": 0.905
+      },
+      "top35_robustness_tiers": {
+        "ROBUST": 28,
+        "ANNOTATION_OR_QUANT_SENSITIVE": 3,
+        "MITO_CONFOUND_SENSITIVE": 3,
+        "FRAGILE": 1
+      },
+      "p5_geo_n11_degs": 87,
+      "robust_gene_list": [
+        "CACYBP",
+        "HSP90AA1",
+        "HSPB1",
+        "HSP90AB1",
+        "HSPA1A",
+        "HSPE1",
+        "HSPH1",
+        "CHORDC1",
+        "DNAJA1",
+        "TMEM97",
+        "HIKESHI",
+        "DNAJB1",
+        "HSPA4L",
+        "CCL26",
+        "AHSA1",
+        "CRYAB",
+        "CLU",
+        "P4HA2",
+        "SNX3",
+        "CSRP2",
+        "BAG3",
+        "SERPINH1",
+        "DPYSL2",
+        "HSPB8",
+        "RFPL2",
+        "CDKN2C",
+        "HSPA6",
+        "HBA2"
+      ],
+      "non_robust_genes": [
+        {
+          "gene_symbol": "PCSK5",
+          "checks_passed": "5/6",
+          "robustness_tier": "ANNOTATION_OR_QUANT_SENSITIVE"
+        },
+        {
+          "gene_symbol": "ENSG00000289839",
+          "checks_passed": "5/6",
+          "robustness_tier": "ANNOTATION_OR_QUANT_SENSITIVE"
+        },
+        {
+          "gene_symbol": "ZFAND2A",
+          "checks_passed": "5/6",
+          "robustness_tier": "MITO_CONFOUND_SENSITIVE"
+        },
+        {
+          "gene_symbol": "CNTN1",
+          "checks_passed": "5/6",
+          "robustness_tier": "MITO_CONFOUND_SENSITIVE"
+        },
+        {
+          "gene_symbol": "DEFB1",
+          "checks_passed": "5/6",
+          "robustness_tier": "ANNOTATION_OR_QUANT_SENSITIVE"
+        },
+        {
+          "gene_symbol": "PPIF",
+          "checks_passed": "5/6",
+          "robustness_tier": "MITO_CONFOUND_SENSITIVE"
+        },
+        {
+          "gene_symbol": "FKBP4",
+          "checks_passed": "4/6",
+          "robustness_tier": "FRAGILE"
+        }
+      ]
+    },
+    "qc_pca_benchmark_summary.json": {
+      "n_samples": 12,
+      "read_qc": {
+        "median_raw_reads": 5348302,
+        "min_raw_reads": 3772425,
+        "max_raw_reads": 6296419,
+        "median_trim_retention_pct": 91.56,
+        "median_q30_after_pct": 90.02,
+        "median_salmon_mapping_pct": 89.05,
+        "min_salmon_mapping_pct": 87.85,
+        "max_salmon_mapping_pct": 89.9,
+        "salmon_lib_formats": [
+          "SF"
+        ]
+      },
+      "sex_and_contamination_check": {
+        "n_male_inferred": 12,
+        "max_xist_log2cpm": 0.0,
+        "min_rps4y1_log2cpm": 8.891,
+        "hela_contamination_detected": false
+      },
+      "pca_forensics": {
+        "all12_pc1_var_pct": 22.35,
+        "all12_pc2_var_pct": 14.75,
+        "all12_pc1_cond_r2": 0.114,
+        "all12_pc2_cond_r2": 0.8604,
+        "qc11_pc1_var_pct": 18.93,
+        "qc11_pc2_var_pct": 11.73,
+        "qc11_pc1_cond_r2": 0.9676,
+        "qc11_pc2_cond_r2": 0.0167,
+        "dmso1_pc1_z_all12": -2.96,
+        "dmso1_raw_reads": 5677351,
+        "dmso1_mapping_pct": 89.05,
+        "dmso1_detected_genes": 20215,
+        "dmso1_basal_cpm_fc_vs_dmso2_6": {
+          "HSF1": 4.72,
+          "BAG3": 2.72,
+          "HSPA1B": null,
+          "HSPA1A": 1.55,
+          "DNAJB1": 1.76,
+          "HSP90AA1": 1.35,
+          "HSPH1": 1.25
+        }
+      },
+      "geo_benchmark": {
+        "common_genes": 58854,
+        "median_pearson_r_log2": 0.9555,
+        "min_pearson_r_log2": 0.9526,
+        "median_spearman_rho_log2": 0.8898,
+        "median_count_ratio_our_vs_geo": 1.009
+      },
+      "length_correction_bias": {
+        "n_expressed_genes": 12086,
+        "spearman_rho_len_vs_log2ratio": -0.6539,
+        "spearman_p": 0.0,
+        "decile1_median_log2_ratio": -0.627,
+        "decile10_median_log2_ratio": -4.465,
+        "decile1_to_10_shift_log2": 3.838
+      }
+    }
+  }
+}

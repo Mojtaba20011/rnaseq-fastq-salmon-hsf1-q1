@@ -1,0 +1,67 @@
+{
+  "geo_series": "GSE280707",
+  "bioproject": "PRJNA1180069",
+  "n_fastq_verified": 12,
+  "total_fastq_bytes": 2376949765,
+  "total_fastq_gb": 2.377,
+  "all_md5_passed": true,
+  "all_bytes_passed": true,
+  "unique_flowcells": [
+    "NB501288:872:H57MLBGXJ"
+  ],
+  "gencode_fasta": {
+    "filename": "gencode.v50.transcripts.fa.gz",
+    "bytes": 183554921,
+    "md5": "4d5bd41b247480e12c0b370490f52ddd",
+    "sha256": "5a320f524d73b5793518eb19b118829033713443d0f42af20a67bb31cc06cf56",
+    "n_transcripts": 670670,
+    "n_genes": 86411
+  },
+  "geo_supplementary": {
+    "GSE280707_Gene_expression_counts.csv.gz": {
+      "bytes": 708067,
+      "md5": "8dc0bcbfa26ac7d5ea3f6a4a3679384f",
+      "sha256": "0c60679270bf1e392891d28c3a52d68473e2a230b7a500799332c6294d9b0919"
+    },
+    "GSE280707_Gene_expression_log2TPM.csv.gz": {
+      "bytes": 1711354,
+      "md5": "d728810abf159627aae88a99a2024c67",
+      "sha256": "cb96e70f24b3def0081ecfc04ef740a67ab7b910c30f999ae17c67295e0fc573"
+    },
+    "delimiter_detected": "TAB",
+    "author_counts_shape": [
+      60279,
+      15
+    ]
+  },
+  "cohort_counts": {
+    "all12_total": 12,
+    "all12_dmso": 6,
+    "all12_dox": 6,
+    "qc11_total": 11,
+    "qc11_dmso": 5,
+    "qc11_dox": 6,
+    "author_excluded_samples": [
+      "par-cHSF1_37_DMSO_1"
+    ]
+  },
+  "gene_matrix_shapes": {
+    "raw_all12": [
+      82323,
+      12
+    ],
+    "filtered_no_len_corr_all12": [
+      10883,
+      12
+    ],
+    "filtered_no_len_corr_qc11": [
+      10622,
+      11
+    ],
+    "filtered_default_len_corr_qc11": [
+      10851,
+      11
+    ]
+  },
+  "filter_rule": "count >= 10 in >= 3 samples"
+}

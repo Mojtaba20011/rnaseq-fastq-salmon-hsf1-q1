@@ -1,0 +1,60 @@
+{
+  "n_samples": 12,
+  "read_qc": {
+    "median_raw_reads": 5348302,
+    "min_raw_reads": 3772425,
+    "max_raw_reads": 6296419,
+    "median_trim_retention_pct": 91.56,
+    "median_q30_after_pct": 90.02,
+    "median_salmon_mapping_pct": 89.05,
+    "min_salmon_mapping_pct": 87.85,
+    "max_salmon_mapping_pct": 89.9,
+    "salmon_lib_formats": [
+      "SF"
+    ]
+  },
+  "sex_and_contamination_check": {
+    "n_male_inferred": 12,
+    "max_xist_log2cpm": 0.0,
+    "min_rps4y1_log2cpm": 8.891,
+    "hela_contamination_detected": false
+  },
+  "pca_forensics": {
+    "all12_pc1_var_pct": 22.35,
+    "all12_pc2_var_pct": 14.75,
+    "all12_pc1_cond_r2": 0.114,
+    "all12_pc2_cond_r2": 0.8604,
+    "qc11_pc1_var_pct": 18.93,
+    "qc11_pc2_var_pct": 11.73,
+    "qc11_pc1_cond_r2": 0.9676,
+    "qc11_pc2_cond_r2": 0.0167,
+    "dmso1_pc1_z_all12": -2.96,
+    "dmso1_raw_reads": 5677351,
+    "dmso1_mapping_pct": 89.05,
+    "dmso1_detected_genes": 20215,
+    "dmso1_basal_cpm_fc_vs_dmso2_6": {
+      "HSF1": 4.72,
+      "BAG3": 2.72,
+      "HSPA1B": null,
+      "HSPA1A": 1.55,
+      "DNAJB1": 1.76,
+      "HSP90AA1": 1.35,
+      "HSPH1": 1.25
+    }
+  },
+  "geo_benchmark": {
+    "common_genes": 58854,
+    "median_pearson_r_log2": 0.9555,
+    "min_pearson_r_log2": 0.9526,
+    "median_spearman_rho_log2": 0.8898,
+    "median_count_ratio_our_vs_geo": 1.009
+  },
+  "length_correction_bias": {
+    "n_expressed_genes": 12086,
+    "spearman_rho_len_vs_log2ratio": -0.6539,
+    "spearman_p": 0.0,
+    "decile1_median_log2_ratio": -0.627,
+    "decile10_median_log2_ratio": -4.465,
+    "decile1_to_10_shift_log2": 3.838
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "schema_version": "2.0",
+  "mode": "expression",
+  "primary_model_audited": "ModelA",
+  "reference_adjusted_model": "ModelB_DefaultLen",
+  "n_flagged_samples_tested": 0,
+  "severity_counts": {
+    "BLOCKER": 0,
+    "MAJOR": 0,
+    "MINOR": 1
+  },
+  "blockers": [],
+  "warnings": [
+    {
+      "severity": "MINOR",
+      "code": "WARNING_UNMODELED_LATENT_CONFOUNDER",
+      "message": "Residual PC1 explains 26.15% of remaining variance (> 20%) \u2014 consider SVA/RUV latent factors."
+    }
+  ],
+  "dag_audit": {
+    "status": "SKIPPED_NO_HYPOTHESIS_SPEC"
+  },
+  "cross_model_concordance": [
+    {
+      "comparison": "ModelA_vs_ModelB",
+      "n_common_genes": 10622,
+      "n_deg_ModelA": 90,
+      "n_deg_ModelB": 90,
+      "n_shared": 74,
+      "only_in_ModelA": 16,
+      "only_in_ModelB": 16,
+      "jaccard": 0.6981,
+      "lfc_pearson_r": 0.9214,
+      "lfc_spearman_rho": 0.8329,
+      "sign_flips_in_A_degs": 0,
+      "sign_flip_pct_in_A_degs": 0.0,
+      "top20_retained_in_B": "18/20",
+      "top20_same_direction_in_B": "20/20"
+    },
+    {
+      "comparison": "ModelA_vs_ModelB_DefaultLen",
+      "n_common_genes": 10388,
+      "n_deg_ModelA": 90,
+      "n_deg_ModelB_DefaultLen": 89,
+      "n_shared": 71,
+      "only_in_ModelA": 19,
+      "only_in_ModelB_DefaultLen": 18,
+      "jaccard": 0.6574,
+      "lfc_pearson_r": 0.8698,
+      "lfc_spearman_rho": 0.8014,
+      "sign_flips_in_A_degs": 2,
+      "sign_flip_pct_in_A_degs": 2.22,
+      "top20_retained_in_B": "18/20",
+      "top20_same_direction_in_B": "20/20"
+    },
+    {
+      "comparison": "ModelB_vs_ModelB_DefaultLen",
+      "n_common_genes": 10355,
+      "n_deg_ModelB": 87,
+      "n_deg_ModelB_DefaultLen": 86,
+      "n_shared": 83,
+      "only_in_ModelB": 4,
+      "only_in_ModelB_DefaultLen": 3,
+      "jaccard": 0.9222,
+      "lfc_pearson_r": 0.934,
+      "lfc_spearman_rho": 0.9673,
+      "sign_flips_in_A_degs": 2,
+      "sign_flip_pct_in_A_degs": 2.3,
+      "top20_retained_in_B": "20/20",
+      "top20_same_direction_in_B": "20/20"
+    }
+  ],
+  "threshold_sensitivity": {
+    "ModelA": [
+      {
+        "padj": 0.05,
+        "abs_lfc": 0.5,
+        "n_degs": 200
+      },
+      {
+        "padj": 0.05,
+        "abs_lfc": 1.0,
+        "n_degs": 91
+      },
+      {
+        "padj": 0.05,
+        "abs_lfc": 1.5,
+        "n_degs": 48
+      },
+      {
+        "padj": 0.01,
+        "abs_lfc": 0.5,
+        "n_degs": 163
+      },
+      {
+        "padj": 0.01,
+        "abs_lfc": 1.0,
+        "n_degs": 80
+      },
+      {
+        "padj": 0.01,
+        "abs_lfc": 1.5,
+        "n_degs": 39
+      }
+    ],
+    "ModelB": [
+      {
+        "padj": 0.05,
+        "abs_lfc": 0.5,
+        "n_degs": 237
+      },
+      {
+        "padj": 0.05,
+        "abs_lfc": 1.0,
+        "n_degs": 90
+      },
+      {
+        "padj": 0.05,
+        "abs_lfc": 1.5,
+        "n_degs": 50
+      },
+      {
+        "padj": 0.01,
+        "abs_lfc": 0.5,
+        "n_degs": 171
+      },
+      {
+        "padj": 0.01,
+        "abs_lfc": 1.0,
+        "n_degs": 72
+      },
+      {
+        "padj": 0.01,
+        "abs_lfc": 1.5,
+        "n_degs": 39
+      }
+    ],
+    "ModelB_DefaultLen": [
+      {
+        "padj": 0.05,
+        "abs_lfc": 0.5,
+        "n_degs": 251
+      },
+      {
+        "padj": 0.05,
+        "abs_lfc": 1.0,
+        "n_degs": 101
+      },
+      {
+        "padj": 0.05,
+        "abs_lfc": 1.5,
+        "n_degs": 57
+      },
+      {
+        "padj": 0.01,
+        "abs_lfc": 0.5,
+        "n_degs": 185
+      },
+      {
+        "padj": 0.01,
+        "abs_lfc": 1.0,
+        "n_degs": 81
+      },
+      {
+        "padj": 0.01,
+        "abs_lfc": 1.5,
+        "n_degs": 46
+      }
+    ]
+  },
+  "perturbation_runs": [
+    {
+      "perturbation": "P0_BatchOnly_Full",
+      "rationale": "Empirical Bayes reference batch-only model",
+      "covariates": [],
+      "n_case": 6,
+      "n_control": 6,
+      "n_degs_padj05_lfc1": 69,
+      "n_degs_padj05_lfc05": 159,
+      "eb_prior_d0": 6.89,
+      "status": "COMPLETED"
+    },
+    {
+      "perturbation": "P1_FullClinical_AllSamples",
+      "rationale": "Full covariate model (Empirical Bayes limma-trend)",
+      "covariates": [],
+      "n_case": 6,
+      "n_control": 6,
+      "n_degs_padj05_lfc1": 69,
+      "n_degs_padj05_lfc05": 159,
+      "eb_prior_d0": 6.89,
+      "status": "COMPLETED"
+    }
+  ],
+  "perturbation_comparisons_vs_reference": [
+    {
+      "comparison": "P1_FullClinical_AllSamples_vs_P0_BatchOnly_Full",
+      "n_common_genes": 10883,
+      "n_deg_P1_FullClinical_AllSamples": 69,
+      "n_deg_P0_BatchOnly_Full": 69,
+      "n_shared": 69,
+      "only_in_P1_FullClinical_AllSamples": 0,
+      "only_in_P0_BatchOnly_Full": 0,
+      "jaccard": 1.0,
+      "lfc_pearson_r": 1.0,
+      "lfc_spearman_rho": 1.0,
+      "sign_flips_in_A_degs": 0,
+      "sign_flip_pct_in_A_degs": 0.0,
+      "top20_retained_in_B": "20/20",
+      "top20_same_direction_in_B": "20/20"
+    }
+  ],
+  "cell_composition_audit": {
+    "status": "SKIPPED_NO_IMMUNE_CSV"
+  },
+  "sex_interaction_audit": {
+    "status": "SKIPPED_NO_BINARY_SEX"
+  },
+  "permutation_null_audit": {
+    "status": "PASS_NULL_CALIBRATED",
+    "n_permutations": 50,
+    "observed_degs_fdr": 256,
+    "null_median_degs_fdr": 0.0,
+    "null_q95_degs_fdr": 1.0
+  },
+  "residual_pca_audit": {
+    "status": "WARNING_UNMODELED_LATENT_CONFOUNDER",
+    "residual_pc_variance_pct": {
+      "rPC1": 26.15,
+      "rPC2": 10.73,
+      "rPC3": 10.05
+    }
+  },
+  "top_n_verdict_counts": {
+    "ROBUST": 35
+  },
+  "non_robust_entities": []
+}

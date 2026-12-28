@@ -1,0 +1,154 @@
+{
+  "thresholds": {
+    "padj": 0.05,
+    "abs_log2fc": 1.0
+  },
+  "model_a_naive_n12": {
+    "genes_tested": 10883,
+    "degs": 91,
+    "up": 85,
+    "down": 6
+  },
+  "model_b_qc_n11": {
+    "genes_tested": 10622,
+    "degs": 90,
+    "up": 83,
+    "down": 7,
+    "shrunk_degs": 82
+  },
+  "model_b_default_lencorr_n11": {
+    "genes_tested": 10851,
+    "degs": 101,
+    "up": 96,
+    "down": 5
+  },
+  "a_vs_b": {
+    "shared_degs": 74,
+    "rescued_in_b": 16,
+    "rescued_padj_crossing": 13,
+    "rescued_lfc_boundary": 3,
+    "pruned_from_a": 17,
+    "pruned_padj_lost": 4,
+    "pruned_lfc_boundary": 13,
+    "jaccard": 0.6916,
+    "net_deg_change_pct": -1.1,
+    "lfc_pearson_r": 0.9214,
+    "lfc_spearman_rho": 0.8329,
+    "top_rescued_genes": [
+      "FKBP4",
+      "PLOD1",
+      "TNFRSF10D",
+      "BTBD6",
+      "CABLES1",
+      "ENSG00000289562",
+      "PRORP",
+      "MAGIX"
+    ],
+    "top_pruned_genes": [
+      "HSPD1",
+      "SELENOW",
+      "DNAJB6",
+      "STIP1",
+      "PPID",
+      "HIBCH",
+      "SNAP23",
+      "GAL3ST1"
+    ]
+  },
+  "b_vs_default_lencorr": {
+    "shared_degs": 83,
+    "only_no_len_corr": 7,
+    "only_default_len_corr": 18,
+    "jaccard": 0.7685
+  },
+  "canonical_hsf1_panel": [
+    {
+      "gene_symbol": "HSPA1A",
+      "lfc_n12": 3.274,
+      "padj_n12": 2.316272763972707e-171,
+      "lfc_n11": 3.338,
+      "lfc_n11_shrunk": 3.331,
+      "padj_n11": 7.138092152442036e-193
+    },
+    {
+      "gene_symbol": "HSPA1B",
+      "lfc_n12": 2.879,
+      "padj_n12": 0.000410413795992752,
+      "lfc_n11": 3.078,
+      "lfc_n11_shrunk": 2.728,
+      "padj_n11": 0.00048261668901377133
+    },
+    {
+      "gene_symbol": "HSPH1",
+      "lfc_n12": 2.07,
+      "padj_n12": 5.554898077510609e-148,
+      "lfc_n11": 2.071,
+      "lfc_n11_shrunk": 2.066,
+      "padj_n11": 1.1079571953944871e-177
+    },
+    {
+      "gene_symbol": "HSP90AA1",
+      "lfc_n12": 1.826,
+      "padj_n12": 9.045725548622016e-191,
+      "lfc_n11": 1.845,
+      "lfc_n11_shrunk": 1.843,
+      "padj_n11": 6.347571839657785e-295
+    },
+    {
+      "gene_symbol": "DNAJB1",
+      "lfc_n12": 1.525,
+      "padj_n12": 2.805520298644959e-40,
+      "lfc_n11": 1.628,
+      "lfc_n11_shrunk": 1.619,
+      "padj_n11": 6.6070198021093914e-74
+    },
+    {
+      "gene_symbol": "BAG3",
+      "lfc_n12": 1.609,
+      "padj_n12": 2.7029512165266175e-15,
+      "lfc_n11": 1.891,
+      "lfc_n11_shrunk": 1.877,
+      "padj_n11": 7.503534367459437e-40
+    },
+    {
+      "gene_symbol": "SERPINH1",
+      "lfc_n12": 2.0,
+      "padj_n12": 4.988594075950353e-13,
+      "lfc_n11": 2.421,
+      "lfc_n11_shrunk": 2.388,
+      "padj_n11": 7.2860915879572555e-31
+    },
+    {
+      "gene_symbol": "HSPD1",
+      "lfc_n12": 1.054,
+      "padj_n12": 2.8074397493315697e-36,
+      "lfc_n11": 0.984,
+      "lfc_n11_shrunk": 0.982,
+      "padj_n11": 9.78720692088568e-190
+    },
+    {
+      "gene_symbol": "HSPE1",
+      "lfc_n12": 1.284,
+      "padj_n12": 2.330623180905042e-56,
+      "lfc_n11": 1.221,
+      "lfc_n11_shrunk": 1.218,
+      "padj_n11": 5.418519240185906e-184
+    },
+    {
+      "gene_symbol": "DEDD2",
+      "lfc_n12": 1.07,
+      "padj_n12": 3.750481410403886e-06,
+      "lfc_n11": 1.124,
+      "lfc_n11_shrunk": 1.053,
+      "padj_n11": 1.1919356320643542e-06
+    },
+    {
+      "gene_symbol": "HSPB1",
+      "lfc_n12": 1.939,
+      "padj_n12": 5.449328660824189e-177,
+      "lfc_n11": 1.927,
+      "lfc_n11_shrunk": 1.924,
+      "padj_n11": 7.446718926503648e-236
+    }
+  ]
+}

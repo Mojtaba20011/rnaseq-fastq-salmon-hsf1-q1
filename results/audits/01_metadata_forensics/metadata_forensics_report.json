@@ -1,0 +1,313 @@
+{
+  "schema_version": "2.0",
+  "metadata_file": "github_portfolio\\rnaseq-fastq-salmon-hsf1-q1\\data\\processed\\metadata_all12.csv",
+  "raw_rows": 12,
+  "raw_columns": [
+    "sample_id",
+    "srr_accession",
+    "gsm_accession",
+    "condition",
+    "replicate",
+    "author_included",
+    "reported_sex",
+    "cell_line",
+    "temperature_c",
+    "protocol",
+    "flowcell_id",
+    "lanes_sampled"
+  ],
+  "file_sha256": {
+    "metadata": {
+      "path": "github_portfolio\\rnaseq-fastq-salmon-hsf1-q1\\data\\processed\\metadata_all12.csv",
+      "bytes": 1395,
+      "sha256": "b3d93cb4ee57f309da0db3304518db68fe59470d9968fe488f0af59804e5ce69"
+    },
+    "matrix": {
+      "path": "github_portfolio\\rnaseq-fastq-salmon-hsf1-q1\\data\\processed\\counts_no_len_corr_raw_all12.csv",
+      "bytes": 3541139,
+      "sha256": "5ecd0df1721c0162e8ee76af983188cc2ff304b04617ce55337324623200fca6"
+    }
+  },
+  "string_hygiene_issues": {},
+  "matrix_sanity": {
+    "n_features": 82323,
+    "n_samples": 12,
+    "duplicate_feature_ids": 0,
+    "duplicate_sample_columns": 0,
+    "nan_fraction": 0.0,
+    "negative_value_count": 0,
+    "fraction_near_integer": 1.0,
+    "inferred_feature_type": "counts",
+    "zero_sum_samples": [],
+    "all_zero_features": 50324,
+    "warnings": [],
+    "compositional_hijackers": {
+      "status": "PASS_CLEAN_COMPOSITION",
+      "markers_found": {
+        "mt": 37,
+        "globin": 6,
+        "rrna": 0
+      },
+      "medians": {
+        "median_pct_mt": 1.42,
+        "median_pct_globin": 0.0
+      },
+      "flagged_samples": {}
+    }
+  },
+  "id_alignment": {
+    "matrix_columns": 12,
+    "raw_metadata_unique_samples": 12,
+    "matched_raw_samples": 12,
+    "orphan_matrix_columns_not_in_raw_meta": [],
+    "orphan_raw_meta_not_in_matrix": [],
+    "matched_target_condition_samples": 12
+  },
+  "pseudoreplication": {
+    "status": "NOT_CHECKED_NO_SUBJECT_COL"
+  },
+  "evaluated_unique_samples": 12,
+  "categorical_confounder_tests": [
+    {
+      "column": "reported_sex",
+      "n_evaluated": 12,
+      "contingency_table": {
+        "male": {
+          "DMSO": 6,
+          "dox": 6
+        }
+      },
+      "status": "DEGENERATE_SINGLE_LEVEL",
+      "complete_confounding": false,
+      "partial_separation": false
+    }
+  ],
+  "numeric_confounder_tests": [
+    {
+      "column": "_auto_total_signal",
+      "n_evaluated": 12,
+      "n_censored_values": 0,
+      "group_stats": {
+        "DMSO": {
+          "n": 6,
+          "mean": 4140921.8333333335,
+          "median": 4250368.0,
+          "sd": 486060.8249145025,
+          "min": 3315303.0,
+          "max": 4633469.0,
+          "q05": 3457175.25,
+          "q25": 3945198.5,
+          "q75": 4477002.75,
+          "q95": 4603409.5
+        },
+        "dox": {
+          "n": 6,
+          "mean": 4393755.166666667,
+          "median": 4683078.0,
+          "sd": 803981.2188207923,
+          "min": 3048338.0,
+          "max": 5104023.0,
+          "q05": 3252741.25,
+          "q25": 4006521.25,
+          "q75": 4968028.25,
+          "q95": 5072533.0
+        }
+      },
+      "test": "MannWhitneyU",
+      "statistic": 13.0,
+      "p_value": 0.48484848484848486,
+      "cliffs_delta": -0.2778,
+      "abs_mean_difference": 252833.3333333335,
+      "shared_overlap_window": [
+        3315303.0,
+        4633469.0
+      ],
+      "samples_in_overlap_window": {
+        "DMSO": {
+          "count": 6,
+          "pct": 100.0
+        },
+        "dox": {
+          "count": 2,
+          "pct": 33.3
+        }
+      },
+      "robust_q05_q95_overlap_window": [
+        3457175.25,
+        4603409.5
+      ],
+      "samples_in_q05_q95_overlap": {
+        "DMSO": {
+          "count": 4,
+          "pct": 66.7
+        },
+        "dox": {
+          "count": 2,
+          "pct": 33.3
+        }
+      },
+      "status": "PASS_BALANCED"
+    },
+    {
+      "column": "_auto_detected_features",
+      "n_evaluated": 12,
+      "n_censored_values": 0,
+      "group_stats": {
+        "DMSO": {
+          "n": 6,
+          "mean": 18804.333333333332,
+          "median": 18720.0,
+          "sd": 873.3621623740444,
+          "min": 17589.0,
+          "max": 20215.0,
+          "q05": 17791.75,
+          "q25": 18451.25,
+          "q75": 19095.25,
+          "q95": 19956.75
+        },
+        "dox": {
+          "n": 6,
+          "mean": 19064.666666666668,
+          "median": 19228.5,
+          "sd": 946.9444897493552,
+          "min": 17770.0,
+          "max": 20310.0,
+          "q05": 17870.5,
+          "q25": 18406.25,
+          "q75": 19596.25,
+          "q95": 20152.25
+        }
+      },
+      "test": "MannWhitneyU",
+      "statistic": 14.0,
+      "p_value": 0.5887445887445888,
+      "cliffs_delta": -0.2222,
+      "abs_mean_difference": 260.33333333333576,
+      "shared_overlap_window": [
+        17770.0,
+        20215.0
+      ],
+      "samples_in_overlap_window": {
+        "DMSO": {
+          "count": 5,
+          "pct": 83.3
+        },
+        "dox": {
+          "count": 5,
+          "pct": 83.3
+        }
+      },
+      "robust_q05_q95_overlap_window": [
+        17870.5,
+        19956.75
+      ],
+      "samples_in_q05_q95_overlap": {
+        "DMSO": {
+          "count": 4,
+          "pct": 66.7
+        },
+        "dox": {
+          "count": 4,
+          "pct": 66.7
+        }
+      },
+      "status": "PASS_BALANCED"
+    }
+  ],
+  "design_rank_and_vif": {
+    "status": "SKIPPED_INSUFFICIENT_COMPLETE_ROWS",
+    "n_complete_rows": 12
+  },
+  "genetic_sex_check": {
+    "status": "COMPLETED",
+    "species": "human",
+    "markers_used": {
+      "X": [
+        "XIST"
+      ],
+      "Y": [
+        "RPS4Y1",
+        "KDM5D",
+        "DDX3Y",
+        "UTY",
+        "EIF1AY"
+      ]
+    },
+    "thresholds_log2cpm": {
+      "xist": 1.5,
+      "y_median": 1.5
+    },
+    "xist_bimodal": false,
+    "y_bimodal": false,
+    "n_samples_audited": 12,
+    "flag_counts": {
+      "CONCORDANT": 12
+    },
+    "flagged_samples": [],
+    "cohort_bimodality_warning": "UNIMODAL_POSSIBLE_SINGLE_SEX_COHORT"
+  },
+  "library_qc_and_pca_outliers": {
+    "status": "WARNING_QC_OUTLIERS_DETECTED",
+    "pca_z_method": "robust_modified_z_mad",
+    "pc_variance_explained_pct": {
+      "PC1": 24.44,
+      "PC2": 12.9,
+      "PC3": 8.86,
+      "PC4": 8.32,
+      "PC5": 7.57
+    },
+    "pc_covariate_r2": {
+      "condition": {
+        "PC1": 0.072,
+        "PC2": 0.8642,
+        "PC3": 0.014,
+        "PC4": 0.0401,
+        "PC5": 0.0035
+      },
+      "_auto_total_signal": {
+        "PC1": 0.1014,
+        "PC2": 0.108,
+        "PC3": 0.3918,
+        "PC4": 0.0217,
+        "PC5": 0.3048
+      },
+      "_auto_detected_features": {
+        "PC1": 0.3904,
+        "PC2": 0.1193,
+        "PC3": 0.1849,
+        "PC4": 0.006,
+        "PC5": 0.2793
+      }
+    },
+    "median_total_reads": 4398275,
+    "median_detected_genes": 18972,
+    "n_flagged_libraries": 1,
+    "flagged_libraries": [
+      {
+        "sample_id": "par-cHSF1_37_DMSO_1",
+        "total_reads": 4633469,
+        "depth_pct_of_median": 105.3,
+        "detected_genes": 20215,
+        "complexity_pct_of_median": 106.6,
+        "pc1_z": -10.04,
+        "pc2_z": -0.45,
+        "library_qc_flag": "FLAG_EXTREME_PCA_OUTLIER"
+      }
+    ],
+    "suspected_duplicate_pairs": [],
+    "suspected_longitudinal_swaps": []
+  },
+  "untested_blind_spots": [
+    "Pseudoreplication and within-subject consistency were NOT checked because no --subject-col was supplied.",
+    "Same-sex sample swaps (Female<->Female or Male<->Male) CANNOT be detected by XIST/Y-chr expression; requires SNP fingerprinting (e.g., Somalier/VerifyBamID) from BAM/FASTQ.",
+    "Unmeasured clinical/experimental confounders (medication, severity, onset time, comorbidities, operator) are NOT audited unless supplied as metadata columns.",
+    "Assay-specific upstream QC (FASTQ adapter/base quality, RNA RIN/DV200, LC-MS retention drift, VCF build/MAPQ=0 mappability) requires external upstream checks."
+  ],
+  "severity_counts": {
+    "BLOCKER": 0,
+    "MAJOR": 0,
+    "MINOR": 0
+  },
+  "blockers": [],
+  "warnings": []
+}

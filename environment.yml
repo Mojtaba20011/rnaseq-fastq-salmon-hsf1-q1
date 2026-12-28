@@ -1,0 +1,13 @@
+name: rnaseq-fastq-salmon-hsf1-q1
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - pip
+  - fastp
+  - fastqc
+  - salmon
+  - multiqc
+  - pip:
+      - -r requirements.txt

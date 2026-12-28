@@ -1,0 +1,4 @@
+model,n_samples,n_genes_tested,n_degs_total,n_up,n_down,n_shrunk_degs
+"Model A (Naive, n=12, noLenCorr)",12,10883,91,85,6,
+"Model B (QC-Passed, n=11, noLenCorr)",11,10622,90,83,7,82.0
+"Model B-Default (QC-Passed, n=11, defaultLenCorr)",11,10851,101,96,5,

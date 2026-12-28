@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Large bioinformatics raw & reference files
+data/raw/*.gz
+data/raw/**/*.gz
+data/raw/*.fastq*
+data/raw/**/*.fastq*
+data/raw/*.fq*
+data/raw/**/*.fq*
+data/raw/*.bam
+data/raw/*.bai
+data/raw/*.sam
+data/raw/*.vcf.gz
+data/refs/*.fa*
+data/refs/*.gtf*
+data/refs/salmon_*/
+results/trimmed_fastq/
+results/salmon/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

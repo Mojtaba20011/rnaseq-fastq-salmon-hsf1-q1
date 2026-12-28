@@ -1,0 +1,182 @@
+{
+  "gsea": {
+    "n_permutations": 1000,
+    "seed": 42,
+    "ranked_genes": 10512,
+    "hallmark_sig_fdr005": 10,
+    "top_hallmark_up": [
+      {
+        "Term": "UV Response Up",
+        "NES": 2.240766070855644,
+        "FDR q-val": 0.0
+      },
+      {
+        "Term": "Apical Surface",
+        "NES": 2.0275223709561154,
+        "FDR q-val": 0.007156244675413189
+      },
+      {
+        "Term": "mTORC1 Signaling",
+        "NES": 2.0272699156064338,
+        "FDR q-val": 0.004770829783608792
+      },
+      {
+        "Term": "Apoptosis",
+        "NES": 1.9119782886914258,
+        "FDR q-val": 0.013545748849889249
+      },
+      {
+        "Term": "Fatty Acid Metabolism",
+        "NES": 1.8965058710428462,
+        "FDR q-val": 0.012676776282160504
+      }
+    ],
+    "top_hallmark_down": [
+      {
+        "Term": "E2F Targets",
+        "NES": -1.8806865450342347,
+        "FDR q-val": 0.009429856376033658
+      },
+      {
+        "Term": "Estrogen Response Late",
+        "NES": 1.6733526661378082,
+        "FDR q-val": 0.049184983245300164
+      },
+      {
+        "Term": "Epithelial Mesenchymal Transition",
+        "NES": 1.7498429478610962,
+        "FDR q-val": 0.030030669620037486
+      },
+      {
+        "Term": "Myogenesis",
+        "NES": 1.8106291729269113,
+        "FDR q-val": 0.018839909451597983
+      },
+      {
+        "Term": "Myc Targets V2",
+        "NES": 1.8160977462988335,
+        "FDR q-val": 0.02078718691429545
+      }
+    ],
+    "gobp_sig_fdr005": 60,
+    "top_gobp_up": [
+      {
+        "Term": "Response To Unfolded Protein (GO:0006986)",
+        "NES": 2.773700781461463,
+        "FDR q-val": 0.0
+      },
+      {
+        "Term": "Cellular Response To Heat (GO:0034605)",
+        "NES": 2.5598519218595586,
+        "FDR q-val": 0.0
+      },
+      {
+        "Term": "Chaperone-Mediated Protein Complex Assembly (GO:0051131)",
+        "NES": 2.4925052256963895,
+        "FDR q-val": 0.0
+      },
+      {
+        "Term": "'De Novo' Post-Translational Protein Folding (GO:0051084)",
+        "NES": 2.4508520343393143,
+        "FDR q-val": 0.0
+      },
+      {
+        "Term": "Protein Stabilization (GO:0050821)",
+        "NES": 2.4337107166007823,
+        "FDR q-val": 0.0
+      }
+    ]
+  },
+  "ora": {
+    "gene_sets": [
+      "MSigDB_Hallmark_2020",
+      "GO_Biological_Process_2023"
+    ],
+    "n_query_degs": 90,
+    "n_background_genes": 10512,
+    "n_sig_fdr005": 57
+  },
+  "mito_vs_hsf1_scores": {
+    "n_mito_genes": 93,
+    "n_hsf1_core_genes": 9,
+    "hsf1_score_mwu_p": 0.004329004329004329,
+    "mito_score_mwu_p": 0.004329004329004329,
+    "hsf1_dmso1_z": -0.403,
+    "hsf1_dmso2_6_mean_z": -1.005,
+    "hsf1_dox_mean_z": 0.905
+  },
+  "top35_robustness_tiers": {
+    "ROBUST": 28,
+    "ANNOTATION_OR_QUANT_SENSITIVE": 3,
+    "MITO_CONFOUND_SENSITIVE": 3,
+    "FRAGILE": 1
+  },
+  "p5_geo_n11_degs": 87,
+  "robust_gene_list": [
+    "CACYBP",
+    "HSP90AA1",
+    "HSPB1",
+    "HSP90AB1",
+    "HSPA1A",
+    "HSPE1",
+    "HSPH1",
+    "CHORDC1",
+    "DNAJA1",
+    "TMEM97",
+    "HIKESHI",
+    "DNAJB1",
+    "HSPA4L",
+    "CCL26",
+    "AHSA1",
+    "CRYAB",
+    "CLU",
+    "P4HA2",
+    "SNX3",
+    "CSRP2",
+    "BAG3",
+    "SERPINH1",
+    "DPYSL2",
+    "HSPB8",
+    "RFPL2",
+    "CDKN2C",
+    "HSPA6",
+    "HBA2"
+  ],
+  "non_robust_genes": [
+    {
+      "gene_symbol": "PCSK5",
+      "checks_passed": "5/6",
+      "robustness_tier": "ANNOTATION_OR_QUANT_SENSITIVE"
+    },
+    {
+      "gene_symbol": "ENSG00000289839",
+      "checks_passed": "5/6",
+      "robustness_tier": "ANNOTATION_OR_QUANT_SENSITIVE"
+    },
+    {
+      "gene_symbol": "ZFAND2A",
+      "checks_passed": "5/6",
+      "robustness_tier": "MITO_CONFOUND_SENSITIVE"
+    },
+    {
+      "gene_symbol": "CNTN1",
+      "checks_passed": "5/6",
+      "robustness_tier": "MITO_CONFOUND_SENSITIVE"
+    },
+    {
+      "gene_symbol": "DEFB1",
+      "checks_passed": "5/6",
+      "robustness_tier": "ANNOTATION_OR_QUANT_SENSITIVE"
+    },
+    {
+      "gene_symbol": "PPIF",
+      "checks_passed": "5/6",
+      "robustness_tier": "MITO_CONFOUND_SENSITIVE"
+    },
+    {
+      "gene_symbol": "FKBP4",
+      "checks_passed": "4/6",
+      "robustness_tier": "FRAGILE"
+    }
+  ]
+}
