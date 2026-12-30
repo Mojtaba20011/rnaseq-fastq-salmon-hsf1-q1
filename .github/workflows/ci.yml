@@ -35,7 +35,6 @@ jobs:
 
           required = [
               "results/report.html",
-              "results/audits/03_reviewer2_critic/reviewer2_critic_report.md",
               "results/tables/audit_summary.json",
               "results/tables/deseq2_comparison_summary.json",
               "results/tables/deseq2_qc_n11_results.csv",

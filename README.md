@@ -1,9 +1,9 @@
 # Raw FASTQ to Salmon bulk RNA-seq audit (`GSE280707`)
 
-![Status](https://img.shields.io/badge/Status-Complete%20%26%20Self--Audited-009E73)
+![Status](https://img.shields.io/badge/Status-Complete-009E73)
 ![Dataset](https://img.shields.io/badge/GEO-GSE280707%20%7C%20PRJNA1180069-0072B2)
 ![Workflow](https://img.shields.io/badge/Upstream-fastp%20%7C%20FastQC%20%7C%20Salmon%202.14%20%7C%20MultiQC-3776AB)
-![Stats](https://img.shields.io/badge/Downstream-PyDESeq2%20%7C%20GSEA%20%7C%20Reviewer%20%232-E69F00)
+![Stats](https://img.shields.io/badge/Downstream-PyDESeq2%20%7C%20GSEA%20%7C%20ORA-E69F00)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 
 A reproducible bulk RNA-seq pipeline starting from 12 raw FASTQ files (`2.377 GB`) on WSL2 Ubuntu-24.04 (`fastp 1.4.0`, `FastQC v0.13.0`, dual-mode `Salmon 2.14.0`, `MultiQC 1.35`, `PyDESeq2`, and GSEA/ORA). It verifies raw read integrity, audits quantification assumptions for 3'DGE libraries, benchmarks against published GEO counts, and tests top DEGs across six perturbation checks.
@@ -31,7 +31,7 @@ flowchart LR
     C --> D["02_salmon_qc_and_benchmark.py\nQC, PCA (R² 0.11→0.97), GEO r=0.9555\n& 3'DGE Length Bias (ρ=-0.6539)"]
     D --> E["03_deseq2_and_outlier_rescue.py\nModel A (91) vs. Model B (90, shrunk 82)\nvs. Default LenCorr (101)"]
     E --> F["04_pathway_and_proteostasis_audit.py\nGSEA (1,000 perms), ORA & 6-Axis\nLOGO/Jackknife Audit (28/35 ROBUST)"]
-    F --> G["05_build_report.py\nStandalone results/report.html\n+ Reviewer #2 Audit-Runs-LAST"]
+    F --> G["05_build_report.py\nStandalone results/report.html\n+ Reconciliation Check"]
 ```
 
 ---
@@ -113,7 +113,7 @@ rnaseq-fastq-salmon-hsf1-q1/
 │   ├── salmon/                  # Dual-mode Salmon 2.14.0 quant.sf (24 runs)
 │   ├── tables/                  # Checksums, QC, benchmark, DEGs, GSEA/ORA & JSONs
 │   ├── figures/                 # Multi-panel PNG (300 DPI) + vector SVG (Fig 1–5)
-│   ├── audits/                  # Metadata forensics, hypothesis audit & Reviewer #2
+│   ├── audits/                  # Metadata forensics & sensitivity audits
 │   └── report.html              # Standalone audited HTML report
 ├── src/
 │   ├── 00_fastq_to_salmon.sh    # WSL2 fastp + FastQC + dual Salmon + MultiQC
