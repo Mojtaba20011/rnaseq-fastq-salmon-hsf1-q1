@@ -12,7 +12,7 @@
     "tracked_file_sha256": {
       "docs/PIPELINE_SPEC.md": "00f63e08e8e2c10f50592598e5e77e7ce959d2f491a353e48a52a517c4989a0a",
       "docs/STUDY_DESIGN.md": "7d68bc4ab34e854555dd6de24810bd251ee636edcc4ae8ba9ee16169fdd5fb2b",
-      "README.md": "b52aba225f13f9dee05ae51a57cd188348da015e7bd7c0232bd7462ec4b6b54b",
+      "README.md": "14a6e41cbdebfa7de2f6fc12438dd2caa4851835c59ff4584595a5e9fb2ed265",
       "results/figures/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "results/figures/fig1_fastq_qc_pca_and_length_bias.png": "403cade4d06b6e5d3c5eca6fc3a34b62191eefacc2afdbe1e02a3faeb176c7b8",
       "results/figures/fig1_fastq_qc_pca_and_length_bias.svg": "3eabc3ccde1d149e594ce9864072f6eb8a50e84968cdb995faffe6705f4823fe",
@@ -24,7 +24,7 @@
       "results/figures/fig4_pathway_enrichment_dotplot.svg": "c723e1497528cc457ecda2c69120278362df590d905ce408df83718258e0df25",
       "results/figures/fig5_proteostasis_audit_and_robustness.png": "30975643dc9ae79bc203f292095a254acd00514d13c3d264a556492d05a7583c",
       "results/figures/fig5_proteostasis_audit_and_robustness.svg": "6d230faa7d1dd32206bacf73221153a9a22ab8b88395f74740e423abf7e10793",
-      "results/report.html": "d983abb797d8361a26af77f8a3b55e9de87bfa3236e7e98b3b97020c6911af11",
+      "results/report.html": "ce7b6663f72086912f9fa38dec675bddc3bbd7b7363a7f66b6b28f151ed1785e",
       "results/tables/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "results/tables/audit_summary.json": "00b423e870635384e7ed81d934549407a5eccda6cff18d2e88cfb00ce4b1f0ea",
       "results/tables/deseq2_comparison_summary.json": "aa40b7c92b2ac806f285bd60ac9aac9e1afca5a88c094c6ad5b9f37b0fbd8588",
@@ -46,7 +46,7 @@
       "src/02_salmon_qc_and_benchmark.py": "75e5b100967c3b055120d7cbc18373c3f94b28531e0e3c3d639a623be6c58b17",
       "src/03_deseq2_and_outlier_rescue.py": "3735bfb12ba2bc3942080e701cc51f14c4eac90cc8399033a5b190e371f66600",
       "src/04_pathway_and_proteostasis_audit.py": "17caee3ab3595b6097a27ee61fd614466dbef53d49ea345d2fdb24453df52303",
-      "src/05_build_report.py": "b298c2d73e36471382af8c288eb1ebab49540fe5ca1100b63e92e1bfb50d4987"
+      "src/05_build_report.py": "eea72a8d8616cd7be6c9be410b5279591d007ce361c267b8542077a37e6fab7e"
     },
     "unresolved_blockers": 0
   },
@@ -147,7 +147,7 @@
   "tracked_file_sha256": {
     "docs/PIPELINE_SPEC.md": "00f63e08e8e2c10f50592598e5e77e7ce959d2f491a353e48a52a517c4989a0a",
     "docs/STUDY_DESIGN.md": "7d68bc4ab34e854555dd6de24810bd251ee636edcc4ae8ba9ee16169fdd5fb2b",
-    "README.md": "b52aba225f13f9dee05ae51a57cd188348da015e7bd7c0232bd7462ec4b6b54b",
+    "README.md": "14a6e41cbdebfa7de2f6fc12438dd2caa4851835c59ff4584595a5e9fb2ed265",
     "results/figures/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "results/figures/fig1_fastq_qc_pca_and_length_bias.png": "403cade4d06b6e5d3c5eca6fc3a34b62191eefacc2afdbe1e02a3faeb176c7b8",
     "results/figures/fig1_fastq_qc_pca_and_length_bias.svg": "3eabc3ccde1d149e594ce9864072f6eb8a50e84968cdb995faffe6705f4823fe",
@@ -159,7 +159,7 @@
     "results/figures/fig4_pathway_enrichment_dotplot.svg": "c723e1497528cc457ecda2c69120278362df590d905ce408df83718258e0df25",
     "results/figures/fig5_proteostasis_audit_and_robustness.png": "30975643dc9ae79bc203f292095a254acd00514d13c3d264a556492d05a7583c",
     "results/figures/fig5_proteostasis_audit_and_robustness.svg": "6d230faa7d1dd32206bacf73221153a9a22ab8b88395f74740e423abf7e10793",
-    "results/report.html": "d983abb797d8361a26af77f8a3b55e9de87bfa3236e7e98b3b97020c6911af11",
+    "results/report.html": "ce7b6663f72086912f9fa38dec675bddc3bbd7b7363a7f66b6b28f151ed1785e",
     "results/tables/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "results/tables/audit_summary.json": "00b423e870635384e7ed81d934549407a5eccda6cff18d2e88cfb00ce4b1f0ea",
     "results/tables/deseq2_comparison_summary.json": "aa40b7c92b2ac806f285bd60ac9aac9e1afca5a88c094c6ad5b9f37b0fbd8588",
@@ -181,7 +181,7 @@
     "src/02_salmon_qc_and_benchmark.py": "75e5b100967c3b055120d7cbc18373c3f94b28531e0e3c3d639a623be6c58b17",
     "src/03_deseq2_and_outlier_rescue.py": "3735bfb12ba2bc3942080e701cc51f14c4eac90cc8399033a5b190e371f66600",
     "src/04_pathway_and_proteostasis_audit.py": "17caee3ab3595b6097a27ee61fd614466dbef53d49ea345d2fdb24453df52303",
-    "src/05_build_report.py": "b298c2d73e36471382af8c288eb1ebab49540fe5ca1100b63e92e1bfb50d4987"
+    "src/05_build_report.py": "eea72a8d8616cd7be6c9be410b5279591d007ce361c267b8542077a37e6fab7e"
   },
   "ground_truth_snapshots": {
     "audit_summary.json": {

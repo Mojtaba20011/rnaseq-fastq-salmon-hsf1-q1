@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
 """
-Stage 05: Standalone Audited HTML Report Generator (GSE280707).
+Stage 05: Standalone HTML Report Generator (GSE280707), DocOnce Tactile Black theme.
 Enforces zero-trust formatting rules:
   - Top 20 DEGs table strictly pre-filtered to padj < 0.05 & |log2FC| >= 1.0
   - Zero permutation p-values/FDR formatted strictly as '< 0.001' (1,000 permutations)
-  - Embeds all 5 Q1 publication figures as self-contained base64 PNGs
+  - Links figures/*.png directly for lightweight GitHub Pages loading
 """
 
 from __future__ import annotations
 
-import base64
 import html
 import json
 from pathlib import Path
@@ -20,11 +19,6 @@ ROOT = Path(__file__).resolve().parents[1]
 TABLES_DIR = ROOT / "results" / "tables"
 FIG_DIR = ROOT / "results" / "figures"
 OUT_HTML = ROOT / "results" / "report.html"
-
-
-def img_to_data_uri(path: Path) -> str:
-    b64 = base64.b64encode(path.read_bytes()).decode("ascii")
-    return f"data:image/png;base64,{b64}"
 
 
 def fmt_perm_p(val: float, n_perm: int = 1000) -> str:
@@ -59,7 +53,7 @@ def main() -> None:
 
     n_perm = int(pr_sum["gsea"]["n_permutations"])
 
-    # Strictly filtered Top 20 DEGs (ZERO not_sig rows)
+    # Strictly filtered Top 20 DEGs
     top20 = res_b[(res_b["padj"].fillna(1.0) < 0.05) & (res_b["log2FoldChange"].abs() >= 1.0)].head(20)
     top20_rows_html = "\n".join(
         f"<tr><td>{html.escape(str(r['gene_symbol']))}</td>"
@@ -112,19 +106,20 @@ def main() -> None:
         for _, r in rob_df.iterrows()
     )
 
-    # Figures
     fig_specs = [
-        ("Figure 1: Raw FASTQ → Salmon QC, Outlier-Hijacked PCA & 3'DGE Length Bias", "fig1_fastq_qc_pca_and_length_bias.png"),
-        ("Figure 2: Naive All-12 vs. QC-Passed n=11 Volcano & Effect-Size Rescue", "fig2_naive_vs_qc_volcano.png"),
-        ("Figure 3: Top 35 Model B DEGs Clustered Heatmap Across All 12 Libraries", "fig3_top_hsf1_degs_heatmap.png"),
-        ("Figure 4: Pre-Ranked GSEA Pathway Enrichment Dotplot (Hallmark & GO BP)", "fig4_pathway_enrichment_dotplot.png"),
-        ("Figure 5: Forensic Hypothesis Audit — Identity, DMSO_1 & 6-Axis Robustness", "fig5_proteostasis_audit_and_robustness.png"),
+        ("Figure 1.", "Raw FASTQ to Salmon QC, outlier-hijacked PCA, and 3'DGE length bias.", "fig1_fastq_qc_pca_and_length_bias.png"),
+        ("Figure 2.", "Naive all-12 vs. QC-passed n=11 volcano plots and effect-size rescue.", "fig2_naive_vs_qc_volcano.png"),
+        ("Figure 3.", "Top 35 Model B DEGs clustered heatmap across all 12 libraries.", "fig3_top_hsf1_degs_heatmap.png"),
+        ("Figure 4.", "Pre-ranked GSEA pathway enrichment dotplot (Hallmark and GO BP).", "fig4_pathway_enrichment_dotplot.png"),
+        ("Figure 5.", "Identity sex-check, DMSO_1 basal HSF1, and 6-axis robustness summary.", "fig5_proteostasis_audit_and_robustness.png"),
     ]
     figs_html = "\n".join(
-        f"<div class='fig-card'><h3>{html.escape(title)} &nbsp; "
-        f"<a class='svg-link' href='figures/{html.escape(Path(fn).with_suffix('.svg').name)}' target='_blank'>[Open Raw Vector SVG]</a></h3>"
-        f"<img src='{img_to_data_uri(FIG_DIR / fn)}' alt='{html.escape(title)}' /></div>"
-        for title, fn in fig_specs
+        f"<figure>"
+        f"<img src='figures/{html.escape(fn)}' alt='{html.escape(label + ' ' + cap)}' />"
+        f"<figcaption><b>{html.escape(label)}</b> {html.escape(cap)} "
+        f"<a href='figures/{html.escape(Path(fn).with_suffix('.svg').name)}' target='_blank'>[Vector SVG]</a></figcaption>"
+        f"</figure>"
+        for label, cap, fn in fig_specs
         if (FIG_DIR / fn).exists()
     )
 
@@ -134,90 +129,235 @@ def main() -> None:
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>GSE280707 Raw FASTQ → Salmon Forensic Audit Report</title>
+<title>GSE280707: Raw FASTQ to Salmon Bulk RNA-seq Audit Report</title>
 <style>
-  body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1E293B; background: #F8FAFC; margin: 0; padding: 24px; line-height: 1.55; }}
-  .container {{ max-width: 1180px; margin: 0 auto; background: #FFFFFF; padding: 36px 42px; border-radius: 12px; box-shadow: 0 2px 16px rgba(15,23,42,0.06); }}
-  h1 {{ margin-top: 0; color: #0F172A; font-size: 26px; border-bottom: 3px solid #0072B2; padding-bottom: 10px; }}
-  h2 {{ color: #0F172A; margin-top: 32px; border-left: 4px solid #009E73; padding-left: 10px; font-size: 20px; }}
-  h3 {{ color: #334155; font-size: 15px; margin-bottom: 8px; }}
-  .kpi-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 20px 0; }}
-  .kpi {{ background: #F1F5F9; border-radius: 8px; padding: 14px 16px; border-top: 3px solid #0072B2; }}
-  .kpi .val {{ font-size: 22px; font-weight: 700; color: #0F172A; }}
-  .kpi .lbl {{ font-size: 12px; color: #475569; margin-top: 2px; }}
-  .callout {{ background: #FEF3C7; border-left: 4px solid #D97706; padding: 12px 16px; border-radius: 6px; margin: 16px 0; font-size: 14px; }}
-  table {{ width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 12.5px; }}
-  th, td {{ padding: 7px 9px; border-bottom: 1px solid #E2E8F0; text-align: left; }}
-  th {{ background: #0F172A; color: #FFFFFF; font-weight: 600; }}
-  tr:nth-child(even) {{ background: #F8FAFC; }}
-  .excl-row {{ background: #FCE7F3 !important; font-weight: 600; }}
-  .fig-card {{ margin: 22px 0; padding: 14px; border: 1px solid #E2E8F0; border-radius: 8px; background: #FFFFFF; }}
-  .fig-card img {{ width: 100%; height: auto; border-radius: 4px; }}
-  .svg-link {{ font-size: 12px; font-weight: 600; color: #0072B2; text-decoration: none; }}
-  .svg-link:hover {{ text-decoration: underline; }}
-  .badge {{ display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: 600; }}
-  .badge-robust {{ background: #DCFCE7; color: #166534; }}
-  .badge-fragile {{ background: #FEF3C7; color: #92400E; }}
-  .badge-mito_confound_sensitive {{ background: #E0E7FF; color: #3730A3; }}
-  .badge-annotation_or_quant_sensitive {{ background: #FCE7F3; color: #9D174D; }}
-  .badge-artifact_or_confounded {{ background: #FEE2E2; color: #991B1B; }}
+  *, *::before, *::after {{ box-sizing: border-box; }}
+  html {{ scroll-behavior: smooth; }}
+  body {{
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.58;
+    color: #4f4f4f;
+    background: #e7e7e7;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+    margin: 0 auto;
+    padding: 44px 22px 56px;
+    max-width: 760px;
+  }}
+  a {{ color: #d5000d; text-decoration: none; }}
+  a:hover {{ color: #c5000c; text-decoration: underline; }}
+  h1, h2, h3 {{ color: #303030; font-weight: bold; line-height: 1.25; }}
+  h1 {{ font-size: 30px; margin: 0 0 12px; }}
+  h2 {{ font-size: 22px; margin: 34px 0 10px; scroll-margin-top: 18px; }}
+  h3 {{ font-size: 17px; margin: 22px 0 8px; }}
+  p {{ margin: 10px 0 16px; text-align: justify; text-justify: inter-word; }}
+  b, strong {{ font-weight: bold; color: #303030; }}
+  code {{
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
+    font-size: 0.92em;
+    color: #222;
+    background: transparent;
+    border: none;
+    padding: 0;
+    text-shadow: none;
+  }}
+  .doc-title-block {{ text-align: center; margin-bottom: 26px; }}
+  .doc-title-block h1 {{ text-align: center; margin-bottom: 14px; }}
+  .doc-author {{ font-size: 15px; color: #303030; margin: 4px 0; }}
+  .doc-affiliation {{ font-size: 14px; color: #555; margin: 2px 0; }}
+  .doc-date {{ font-size: 14px; color: #555; margin: 12px 0 0; }}
+  .print-link {{
+    margin-left: 10px; cursor: pointer; background: none; border: none;
+    padding: 0; font: inherit; color: #d5000d; text-shadow: none;
+  }}
+  .print-link:hover {{ color: #c5000c; text-decoration: underline; }}
+  .toc {{ margin: 18px 0 28px; }}
+  .toc-links {{ line-height: 1.7; font-size: 15px; }}
+  .alert {{
+    padding: 12px 16px; margin: 18px 0 22px;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+    border: 1px solid #bababa; border-radius: 4px;
+    color: #444; background-color: #f8f8f8;
+    font-size: 15px; line-height: 1.55; text-align: justify; text-justify: inter-word;
+  }}
+  .table-wrap {{ width: 100%; overflow-x: auto; margin: 12px 0 22px; }}
+  table {{
+    width: 100%; border-collapse: collapse; border: 2px solid #d4d4d4;
+    background: #f4f4f4; font-size: 13px; font-variant-numeric: tabular-nums; text-shadow: none;
+  }}
+  th, td {{ border: 2px solid #dcdcdc; padding: 6px 8px; text-align: center; color: #303030; vertical-align: middle; }}
+  th {{ font-weight: 700; background: #ebebeb; white-space: nowrap; }}
+  tbody tr:hover td {{ background: #ffffff; }}
+  .excl-row td {{ background: #f3e6e6; font-weight: 600; }}
+  table.summary-grid .val {{ font-size: 15.5px; font-weight: bold; }}
+  figure {{ margin: 22px 0 26px; padding: 10px; background: #f8f8f8; border: 2px solid #d4d4d4; text-align: center; }}
+  figure img {{ display: block; max-width: 100%; height: auto; margin: 0 auto; background: #ffffff; cursor: zoom-in; }}
+  figcaption {{ font-size: 13.5px; color: #4f4f4f; margin-top: 8px; text-align: left; line-height: 1.48; }}
+  .badge {{
+    display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 700;
+    white-space: nowrap; border: 1px solid #bababa; background: #eeeeee; color: #303030;
+  }}
+  .badge-robust {{ border-color: #6b8e78; background: #e8f0eb; color: #21402d; }}
+  .badge-fragile {{ border-color: #a68f5e; background: #f3eee1; color: #4d3d19; }}
+  .badge-mito_confound_sensitive {{ border-color: #6e879c; background: #e8eef3; color: #1f3b52; }}
+  .badge-annotation_or_quant_sensitive {{ border-color: #9e7b93; background: #f3e9f0; color: #4d2642; }}
+  .badge-artifact_or_confounded {{ border-color: #a66c6c; background: #f3e6e6; color: #5c1f1f; }}
+  footer {{ margin-top: 38px; padding-top: 16px; border-top: 1px solid #c6c6c6; font-size: 13px; color: #666; text-align: center; }}
+  .lightbox {{
+    position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center;
+    background: rgba(30, 30, 30, 0.88); padding: 20px; text-shadow: none;
+  }}
+  .lightbox.open {{ display: flex; }}
+  .lightbox-inner {{
+    max-width: 94vw; max-height: 92vh; background: #f8f8f8; border: 2px solid #bababa;
+    border-radius: 4px; padding: 14px; display: flex; flex-direction: column; gap: 8px; position: relative;
+  }}
+  .lightbox-inner img {{ max-width: 100%; max-height: 76vh; object-fit: contain; background: #ffffff; cursor: zoom-out; }}
+  .lightbox-caption {{ font-size: 13.5px; color: #303030; line-height: 1.45; }}
+  .lightbox-close {{
+    position: absolute; top: -13px; right: -13px; width: 30px; height: 30px; border-radius: 50%;
+    border: 1px solid #999; background: #f8f8f8; color: #303030; font-size: 18px; line-height: 1; cursor: pointer;
+  }}
+  @media (max-width: 600px) {{
+    body {{ padding: 24px 14px 40px; font-size: 15px; }}
+    h1 {{ font-size: 24px; }}
+    h2 {{ font-size: 19px; }}
+    p, .alert {{ text-align: left; }}
+  }}
+  @media print {{
+    body {{ background: #ffffff; color: #000000; text-shadow: none; max-width: none; padding: 0; font-size: 10pt; }}
+    .print-link, .lightbox {{ display: none !important; }}
+    figure, .alert, .table-wrap, tr {{ break-inside: avoid; }}
+    h2, h3 {{ break-after: avoid; }}
+    a {{ color: #000000; text-decoration: none; }}
+  }}
 </style>
 </head>
 <body>
-<div class="container">
-  <h1>GSE280707 Raw FASTQ → Salmon Bulk RNA-seq Forensic Audit</h1>
-  <p><strong>Primary Publication:</strong> Halim et al., <em>Molecular Cell</em> (Jan 22, 2026), 86(2):345–361.e6 —
-     <em>"Dominant-negative TP53 mutations potentiated by the HSF1-regulated proteostasis network"</em>
-     (DOI: <code>10.1016/j.molcel.2025.12.013</code> | PMID: <code>41539306</code> | PMCID: <code>PMC12917913</code> |
-     GEO: <code>GSE280707</code>, SubSeries of <code>GSE304320</code> | BioProject: <code>PRJNA1180069</code>).</p>
 
-  <div class="kpi-grid">
-    <div class="kpi"><div class="val">{audit['n_fastq_verified']}/12 MD5</div><div class="lbl">Verified Raw FASTQs ({audit['total_fastq_gb']} GB)</div></div>
-    <div class="kpi"><div class="val">{qc_sum['read_qc']['median_salmon_mapping_pct']:.1f}%</div><div class="lbl">Median Salmon Mapping Rate (v50)</div></div>
-    <div class="kpi"><div class="val">r = {qc_sum['geo_benchmark']['median_pearson_r_log2']:.4f}</div><div class="lbl">Median Pearson vs. Author GEO Counts</div></div>
-    <div class="kpi"><div class="val">{de_sum['model_a_naive_n12']['degs']} → {de_sum['model_b_qc_n11']['degs']}</div><div class="lbl">DEGs Rescued (n=12 → n=11 QC)</div></div>
-    <div class="kpi"><div class="val">{tiers.get('ROBUST', 0)}/35</div><div class="lbl">Strict 6/6 ROBUST Core DEGs</div></div>
+<div class="doc-title-block">
+  <h1>Raw FASTQ to Salmon Bulk RNA-seq Audit: GSE280707</h1>
+  <p class="doc-author"><b>Mojtaba Rahmati</b> (<a href="mailto:mojtaba.rahmati.2001@gmail.com">mojtaba.rahmati.2001@gmail.com</a>)</p>
+  <p class="doc-affiliation">Dataset: NCBI GEO <code>GSE280707</code> (SubSeries of <code>GSE304320</code>, BioProject <code>PRJNA1180069</code>)</p>
+  <p class="doc-affiliation">Halim et al., <em>Molecular Cell</em> (Jan 22, 2026), 86(2):345-361.e6 &middot; PMID: <code>41539306</code> &middot; PMCID: <code>PMC12917913</code></p>
+  <p class="doc-date">Reproducible fastp / FastQC / Salmon / PyDESeq2 Report &middot; <button type="button" class="print-link" onclick="window.print()">Print / Save PDF</button></p>
+</div>
+
+<p>
+<b>Summary.</b> This report documents an upstream re-analysis of 12 raw single-end 3'DGE FASTQ files (<code>{audit['total_fastq_gb']} GB</code>) from <code>GSE280707</code> comparing <code>dox</code> against <code>DMSO</code> in <code>A549cHSF1</code> cells. All {audit['n_fastq_verified']}/12 ENA MD5 checksums matched. Median Salmon 2.14.0 mapping rate on GENCODE v50 was <b>{qc_sum['read_qc']['median_salmon_mapping_pct']:.1f}%</b>, with median Pearson <b>r = {qc_sum['geo_benchmark']['median_pearson_r_log2']:.4f}</b> against the authors' deposited GEO counts. Excluding outlier <code>DMSO_1</code> (<code>GSM8604613</code>) restored treatment variance to PC1 (R² from <b>{qc_sum['pca_forensics']['all12_pc1_cond_r2']:.2f}</b> to <b>{qc_sum['pca_forensics']['qc11_pc1_cond_r2']:.2f}</b>) and yielded <b>{de_sum['model_b_qc_n11']['degs']}</b> DEGs (<b>{tiers.get('ROBUST', 0)}/35</b> passing all six perturbation checks).
+</p>
+
+<div class="table-wrap">
+  <table class="summary-grid" aria-label="Summary metrics">
+    <thead>
+      <tr>
+        <th>Verified FASTQs</th>
+        <th>Median Map Rate</th>
+        <th>GEO Pearson r</th>
+        <th>DEGs (n=12 → n=11)</th>
+        <th>ROBUST (6/6)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="val">{audit['n_fastq_verified']}/12 MD5</td>
+        <td class="val">{qc_sum['read_qc']['median_salmon_mapping_pct']:.1f}%</td>
+        <td class="val">{qc_sum['geo_benchmark']['median_pearson_r_log2']:.4f}</td>
+        <td class="val">{de_sum['model_a_naive_n12']['degs']} → {de_sum['model_b_qc_n11']['degs']}</td>
+        <td class="val">{tiers.get('ROBUST', 0)}/35</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="alert">
+  <b>Outlier diagnosed: <code>par-cHSF1_37_DMSO_1</code> (<code>GSM8604613</code>, <code>included: 0</code>).</b> Despite normal sequencing depth ({qc_sum['pca_forensics']['dmso1_raw_reads']:,} reads, {qc_sum['pca_forensics']['dmso1_mapping_pct']:.1f}% mapped), <code>DMSO_1</code> shifts PC1 (<code>z = {qc_sum['pca_forensics']['dmso1_pc1_z_all12']:.2f}</code>) and shows elevated basal HSF1/chaperone expression relative to clean <code>DMSO_2-6</code>. Excluding it shifts treatment R² on PC1 from <b>{qc_sum['pca_forensics']['all12_pc1_cond_r2']:.2f}</b> (n=12) to <b>{qc_sum['pca_forensics']['qc11_pc1_cond_r2']:.2f}</b> (n=11).
+</div>
+
+<div class="toc">
+  <h2 id="table_of_contents">Table of contents</h2>
+  <div class="toc-links">
+    <a href="#sec-1">1. Upstream FASTQ, fastp, Salmon QC and GEO benchmark</a><br>
+    <a href="#sec-2">2. Top 20 Model B DEGs (n = 11 QC)</a><br>
+    <a href="#sec-3">3. Pathway enrichment (MSigDB Hallmark 2020)</a><br>
+    <a href="#sec-4">4. Multi-panel figures</a><br>
+    <a href="#sec-5">5. Top 35 DEG 6-axis perturbation audit</a><br>
   </div>
+</div>
 
-  <div class="callout">
-    <strong>Key Forensic Catch — Why <code>par-cHSF1_37_DMSO_1</code> (<code>GSM8604613</code>) Was Flagged <code>included: 0</code>:</strong>
-    Despite normal depth ({qc_sum['pca_forensics']['dmso1_raw_reads']:,} reads, {qc_sum['pca_forensics']['dmso1_mapping_pct']:.1f}% mapped),
-    <code>DMSO_1</code> hijacks PC1 (<code>z = {qc_sum['pca_forensics']['dmso1_pc1_z_all12']:.2f}</code>) and shows elevated basal HSF1/chaperone
-    expression relative to clean <code>DMSO_2–6</code>. Excluding it shifts treatment <code>R²</code> on PC1 from
-    <strong>{qc_sum['pca_forensics']['all12_pc1_cond_r2']:.2f}</strong> (n=12) to
-    <strong>{qc_sum['pca_forensics']['qc11_pc1_cond_r2']:.2f}</strong> (n=11).
-  </div>
-
-  <h2>1. Upstream FASTQ → fastp → Salmon QC &amp; GEO Benchmark</h2>
+<h2 id="sec-1">1. Upstream FASTQ, fastp, Salmon QC and GEO benchmark</h2>
+<div class="table-wrap">
   <table>
     <thead><tr><th>Sample ID</th><th>SRR</th><th>Raw Reads</th><th>fastp Ret.</th><th>Salmon Map</th><th>Detected Genes</th><th>Sex Check</th><th>GEO r (log₂)</th><th>Author Flag</th></tr></thead>
     <tbody>{qc_rows_html}</tbody>
   </table>
+</div>
 
-  <h2>2. Top 20 Model B DEGs (n = 11 QC, Strictly Filtered: padj &lt; 0.05 &amp; |log₂FC| ≥ 1.0)</h2>
-  <p>Model B uses <code>PyDESeq2</code> (<code>~condition</code>, contrast <code>dox vs. DMSO</code>, {de_sum['model_b_qc_n11']['genes_tested']:,} filtered genes). Both unshrunk Wald LFCs and empirical Bayes shrunk LFCs (<code>lfc_shrink()</code>) are reported.</p>
+<h2 id="sec-2">2. Top 20 Model B DEGs (n = 11 QC)</h2>
+<p>Filtered to <code>padj &lt; 0.05</code> and <code>|log₂FC| ≥ 1.0</code>. Model B runs <code>PyDESeq2</code> (<code>~condition</code>, contrast <code>dox vs. DMSO</code>, {de_sum['model_b_qc_n11']['genes_tested']:,} filtered genes), reporting both unshrunk Wald LFCs and empirical Bayes shrunk LFCs (<code>lfc_shrink()</code>).</p>
+<div class="table-wrap">
   <table>
     <thead><tr><th>Symbol</th><th>Ensembl ID</th><th>baseMean</th><th>log₂FC</th><th>log₂FC (shrunk)</th><th>padj</th><th>Direction</th></tr></thead>
     <tbody>{top20_rows_html}</tbody>
   </table>
+</div>
 
-  <h2>3. Pathway Enrichment — MSigDB Hallmark 2020 (GSEA, {n_perm:,} Permutations)</h2>
-  <p>Pre-ranked GSEA across {pr_sum['gsea']['ranked_genes']:,} unique ranked gene symbols (<code>seed=42</code>, <code>permutation_num={n_perm}</code>). Exact-zero permutation outputs are properly floored at <code>&lt; {1/n_perm:.3f}</code>. Expressed-background ORA was run against <code>MSigDB_Hallmark_2020</code> and <code>GO_Biological_Process_2023</code>.</p>
+<h2 id="sec-3">3. Pathway enrichment (MSigDB Hallmark 2020)</h2>
+<p>Pre-ranked GSEA across {pr_sum['gsea']['ranked_genes']:,} unique gene symbols (<code>seed=42</code>, <code>permutation_num={n_perm}</code>). Exact-zero permutation outputs are floored at <code>&lt; {1/n_perm:.3f}</code>. Expressed-background ORA was run against <code>MSigDB_Hallmark_2020</code> and <code>GO_Biological_Process_2023</code>.</p>
+<div class="table-wrap">
   <table>
     <thead><tr><th>Hallmark Term</th><th>NES</th><th>NOM p-val</th><th>FDR q-val</th></tr></thead>
     <tbody>{hm_rows_html}</tbody>
   </table>
+</div>
 
-  <h2>4. Publication-Grade Multi-Panel Figures</h2>
-  {figs_html}
+<h2 id="sec-4">4. Multi-panel figures</h2>
+{figs_html}
 
-  <h2>5. Self-Audit — Top 35 DEG 6-Axis Counterfactual Perturbation Matrix</h2>
-  <p>Each Top-35 Model B DEG is tested across: <code>P1</code> Naive n=12, <code>P2</code> Default Length Correction, <code>P3</code> Empirical Bayes Shrunk LFC (<code>|log₂FC_shrunk| ≥ 1.0</code>), <code>P4</code> Leave-One-Sample-Out Jackknife (11/11), <code>P5</code> Independent Author GEO Counts (n=11), and <code>P6</code> Non-Circular LOGO Mitoribosomal Stress Adjustment.</p>
+<h2 id="sec-5">5. Top 35 DEG 6-axis perturbation audit</h2>
+<p>Each top-35 Model B DEG is tested across <code>P1</code> Naive n=12, <code>P2</code> default length correction, <code>P3</code> shrunk LFC (<code>|log₂FC_shrunk| ≥ 1.0</code>), <code>P4</code> leave-one-sample-out jackknife (11/11), <code>P5</code> author GEO counts (n=11), and <code>P6</code> Leave-One-Gene-Out mitoribosomal adjustment.</p>
+<div class="table-wrap">
   <table>
     <thead><tr><th>Symbol</th><th>log₂FC</th><th>log₂FC (shrunk)</th><th>padj</th><th>Jackknife</th><th>Checks</th><th>Tier</th></tr></thead>
     <tbody>{rob_rows_html}</tbody>
   </table>
 </div>
+
+<footer>
+  Dataset: NCBI GEO <code>GSE280707</code> &middot; DOI: <code>10.1016/j.molcel.2025.12.013</code><br>
+  Reproducible report generated by <code>src/05_build_report.py</code> &middot; <a href="https://github.com/Mojtaba20011/rnaseq-fastq-salmon-hsf1-q1">Source repository</a>
+</footer>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure preview">
+  <div class="lightbox-inner">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
+    <img id="lightbox-img" src="" alt="" />
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </div>
+</div>
+
+<script>
+  (function () {{
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightbox-img");
+    const lbCap = document.getElementById("lightbox-caption");
+    const closeBtn = document.getElementById("lightbox-close");
+    function close() {{ lb.classList.remove("open"); lbImg.src = ""; }}
+    document.querySelectorAll("figure img").forEach((img) => {{
+      img.addEventListener("click", () => {{
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        const fig = img.closest("figure");
+        const cap = fig ? fig.querySelector("figcaption") : null;
+        lbCap.innerHTML = cap ? cap.innerHTML : "";
+        lb.classList.add("open");
+      }});
+    }});
+    lb.addEventListener("click", (e) => {{ if (e.target === lb || e.target === lbImg) close(); }});
+    closeBtn.addEventListener("click", close);
+    document.addEventListener("keydown", (e) => {{ if (e.key === "Escape") close(); }});
+  }})();
+</script>
 </body>
 </html>
 """
