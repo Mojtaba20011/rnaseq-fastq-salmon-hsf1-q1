@@ -1,0 +1,63 @@
+name: CI - Syntax and Artifact Integrity
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Compile-check pipeline scripts
+        run: |
+          python -m py_compile \
+            src/01_verify_fastq_and_metadata.py \
+            src/02_salmon_qc_and_benchmark.py \
+            src/03_deseq2_and_outlier_rescue.py \
+            src/04_pathway_and_proteostasis_audit.py \
+            src/05_build_report.py
+
+      - name: Verify required tables, figures, audit, and report artifacts
+        run: |
+          python - <<'EOF'
+          from pathlib import Path
+          import sys
+
+          required = [
+              "results/report.html",
+              "results/audits/03_reviewer2_critic/reviewer2_critic_report.md",
+              "results/tables/audit_summary.json",
+              "results/tables/deseq2_comparison_summary.json",
+              "results/tables/deseq2_qc_n11_results.csv",
+              "results/tables/geo_benchmark_metrics.csv",
+              "results/tables/gsea_hallmark_results.csv",
+              "results/tables/ora_qc_n11_results.csv",
+              "results/tables/proteostasis_audit_summary.json",
+              "results/figures/fig1_fastq_qc_pca_and_length_bias.png",
+              "results/figures/fig1_fastq_qc_pca_and_length_bias.svg",
+              "results/figures/fig2_naive_vs_qc_volcano.png",
+              "results/figures/fig2_naive_vs_qc_volcano.svg",
+              "results/figures/fig3_top_hsf1_degs_heatmap.png",
+              "results/figures/fig3_top_hsf1_degs_heatmap.svg",
+              "results/figures/fig4_pathway_enrichment_dotplot.png",
+              "results/figures/fig4_pathway_enrichment_dotplot.svg",
+              "results/figures/fig5_proteostasis_audit_and_robustness.png",
+              "results/figures/fig5_proteostasis_audit_and_robustness.svg",
+          ]
+          missing = [p for p in required if not Path(p).is_file() or Path(p).stat().st_size == 0]
+          if missing:
+              print("Missing or empty required artifacts:", missing)
+              sys.exit(1)
+
+          print(f"All {len(required)} required artifacts verified.")
+          EOF
